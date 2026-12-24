@@ -1,13 +1,19 @@
 import { ShieldCheck, Sparkles, Users } from 'lucide-react'
 import { POD_META } from '../data/podSeed'
 
-export function PhoneShell({ children, day, onOpenDemo, showHeaderControls = true }) {
+export function PhoneShell({
+  children,
+  day,
+  onOpenDemo,
+  showHeaderControls = true,
+  isDemoMode = false,
+}) {
   return (
     <div className="min-h-screen w-full flex flex-col md:flex-row md:items-center md:justify-center md:gap-14 lg:gap-20 md:px-10 md:py-8 desktop-grid-dots">
       <aside className="hidden md:flex md:flex-col md:max-w-sm lg:max-w-md md:shrink-0">
         <div className="inline-flex items-center gap-2 self-start rounded-full border border-[rgba(255,255,255,0.08)] bg-[#131814] px-3.5 py-1.5 text-xs font-semibold text-[#A3FF12] tracking-wide mb-6">
           <span className="h-2 w-2 rounded-full bg-[#A3FF12]" />
-          TETHER · CO-OP GYM PROTOTYPE
+          {isDemoMode ? 'TETHER · DEMO MODE (SAMPLE DATA)' : 'TETHER · CO-OP GYM APP'}
         </div>
         <h1 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-[#F4F6F4] leading-[1.08]">
           {POD_META.tagline}
@@ -22,16 +28,26 @@ export function PhoneShell({ children, day, onOpenDemo, showHeaderControls = tru
           <div className="flex items-start gap-3 rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#131814]/85 p-3.5">
             <Users className="h-4 w-4 text-[#A3FF12] mt-0.5 shrink-0" />
             <div>
-              <p className="text-xs font-semibold text-[#F4F6F4]">Pod: {POD_META.name}</p>
-              <p className="text-xs text-[#9CA3AF] mt-0.5">Karan (you), plus simulated gym buddies Priya & Aarav.</p>
+              <p className="text-xs font-semibold text-[#F4F6F4]">
+                {isDemoMode ? `Demo Pod: ${POD_META.name}` : 'Private 3-person pods'}
+              </p>
+              <p className="text-xs text-[#9CA3AF] mt-0.5">
+                {isDemoMode
+                  ? 'Karan (you), plus simulated gym buddies Priya & Aarav.'
+                  : 'Invite up to 2 real friends with a shareable link. Live Realtime updates, zero weight comparisons.'}
+              </p>
             </div>
           </div>
           <div className="flex items-start gap-3 rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#131814]/85 p-3.5">
             <ShieldCheck className="h-4 w-4 text-[#FF6B35] mt-0.5 shrink-0" />
             <div>
-              <p className="text-xs font-semibold text-[#F4F6F4]">Transparent MVP</p>
+              <p className="text-xs font-semibold text-[#F4F6F4]">
+                {isDemoMode ? 'Sample Data Only' : 'Secured & Honest'}
+              </p>
               <p className="text-xs text-[#9CA3AF] mt-0.5">
-                Plans are rule-based (not AI-generated). Old saved data migrates safely in localStorage with no API keys.
+                {isDemoMode
+                  ? 'Rule-based plans (not AI-generated). Demo progress lives locally in your browser.'
+                  : 'Rule-based plans (not AI-generated). Row Level Security protects every pod and private snap.'}
               </p>
             </div>
           </div>

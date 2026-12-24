@@ -51,7 +51,9 @@
 
 ## Honest Limitations
 
+- **No email password reset:** Disabled on the free-tier setup (no custom SMTP). Users can change their password while signed in.
+- **No avatar uploads:** Profiles use initials badges to stay fast and free-tier lean.
+- **Free Supabase inactivity pause:** Free projects pause after 7 days of inactivity and must be restored from the Supabase Dashboard.
 - **Text-only exercise cues (no GIFs/videos):** Moves are limited to 3 short one-line text steps + 1 common mistake cue; real beginner form GIFs or short loop videos would make the floor experience clearer in a future version.
-- **Client-side only:** No real backend auth, push notifications, or cross-device pod sync yet.
-- **Simulated social loop:** Priya and Aarav are simulated gym buddies; gym snap capture is simulated (local image upload works in-browser).
-- **Unvalidated assumptions:** Real gym-floor usability (one-handed rest timer, rotation rules, Mercy Mode framing) needs testing with real beginners.
+- **Live 3-account verification pending:** Branch `real-backend` wires Auth, Postgres, Realtime, Storage, and RLS end-to-end, while offline evaluators can still use the clearly labelled **Try demo (sample data)** button. Full 3-account live Supabase testing requires connecting a real Supabase project.
+- **Unvalidated product assumptions:** Real gym-floor usability (one-handed rest timer, rotation rules, Mercy Mode framing) needs testing with real beginners.

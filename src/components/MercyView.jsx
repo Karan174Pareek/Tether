@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { Check, CheckCircle2, HeartHandshake, ShieldCheck, Sparkles } from 'lucide-react'
 import { MERCY_OPTIONS } from '../data/plans'
 
-export function MercyView({ state, plan, onCompleteMercy, onSimulateMissedDay, onGoToPod }) {
+export function MercyView({ state, plan, onCompleteMercy, onSimulateMissedDay, onGoToPod, realMode = false }) {
   const [selectedId, setSelectedId] = useState(MERCY_OPTIONS[0].id)
   const selectedOption = MERCY_OPTIONS.find((o) => o.id === selectedId) || MERCY_OPTIONS[0]
   const mercyDone = state.karan.status === 'mercy'
@@ -112,7 +112,7 @@ export function MercyView({ state, plan, onCompleteMercy, onSimulateMissedDay, o
         </motion.button>
       )}
 
-      {!state.missedDayActive && !mercyDone && (
+      {!realMode && !state.missedDayActive && !mercyDone && (
         <button
           type="button"
           onClick={onSimulateMissedDay}
