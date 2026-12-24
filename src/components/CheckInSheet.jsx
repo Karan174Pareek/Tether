@@ -16,7 +16,7 @@ import {
 import { MOOD_OPTIONS } from '../data/plans'
 import { BottomSheet } from './BottomSheet'
 
-export function CheckInSheet({ open, onClose, dayPlan, onSubmit, demoTickAllSignal = 0 }) {
+export function CheckInSheet({ open, onClose, dayPlan, onSubmit, demoTickAllSignal = 0, realMode = false }) {
   const exercises = dayPlan.exercises || []
   const [phase, setPhase] = useState('workout') // 'workout' | 'finish'
   const [expandedId, setExpandedId] = useState(exercises[0]?.id || null)
@@ -34,6 +34,7 @@ export function CheckInSheet({ open, onClose, dayPlan, onSubmit, demoTickAllSign
   const [snapPhase, setSnapPhase] = useState('idle') // 'idle' | 'counting' | 'done'
   const [countdown, setCountdown] = useState(3)
   const [snapPhotoUrl, setSnapPhotoUrl] = useState(null)
+  const [snapFile, setSnapFile] = useState(null)
   const snapTimerRef = useRef(null)
 
   useEffect(() => {
@@ -141,6 +142,7 @@ export function CheckInSheet({ open, onClose, dayPlan, onSubmit, demoTickAllSign
   const handleFileUpload = (event) => {
     const file = event.target.files?.[0]
     if (!file) return
+    setSnapFile(file)
     const reader = new FileReader()
     reader.onload = () => {
       if (typeof reader.result === 'string') {
@@ -160,6 +162,7 @@ export function CheckInSheet({ open, onClose, dayPlan, onSubmit, demoTickAllSign
     setSnapPhase('idle')
     setCountdown(3)
     setSnapPhotoUrl(null)
+    setSnapFile(null)
     setMood('proud')
   }
 
@@ -168,6 +171,7 @@ export function CheckInSheet({ open, onClose, dayPlan, onSubmit, demoTickAllSign
       mood,
       snapCreated: snapPhase === 'done' || Boolean(snapPhotoUrl),
       snapPhotoUrl,
+      snapFile,
       setsDone: Math.max(setsDone, 1),
       setsTotal: totalSets,
       exercisesCount: exercises.length,
@@ -505,19 +509,27 @@ export function CheckInSheet({ open, onClose, dayPlan, onSubmit, demoTickAllSign
                   </div>
                 ) : (
                   <div className="flex flex-wrap items-center justify-center gap-2.5">
-                    <motion.button
-                      type="button"
-                      whileTap={{ scale: 0.95 }}
-                      onClick={startSimulatedSnap}
-                      className="btn-lime rounded-2xl px-4 py-2.5 text-xs inline-flex items-center gap-2 cursor-pointer"
-                    >
-                      <Camera className="h-4 w-4" />
-                      Take 3-sec gym snap
-                    </motion.button>
+                    {!realMode && (
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.95 }}
+                        onClick={startSimulatedSnap}
+                        className="btn-lime rounded-2xl px-4 py-2.5 text-xs inline-flex items-center gap-2 cursor-pointer"
+                      >
+                        <Camera className="h-4 w-4" />
+                        Take 3-sec gym snap
+                      </motion.button>
+                    )}
                     <label className="btn-surface rounded-2xl px-3.5 py-2.5 text-xs inline-flex items-center gap-1.5 cursor-pointer">
                       <Upload className="h-3.5 w-3.5 text-[#A3FF12]" />
-                      Upload photo
-                      <input type="file" accept="image/*" className="sr-only" onChange={handleFileUpload} />
+                      {realMode ? 'Add gym photo (auto-compressed ≤200 KB)' : 'Upload photo'}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        capture={realMode ? 'environment' : undefined}
+                        className="sr-only"
+                        onChange={handleFileUpload}
+                      />
                     </label>
                   </div>
                 )}

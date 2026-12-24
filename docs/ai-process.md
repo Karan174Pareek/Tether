@@ -50,3 +50,17 @@ We audited the existing code first, shipped the in-place pivot, and then ran a s
 - **AI labeling:** All 7-day gym plans remain transparent deterministic rules (`src/data/plans.js`)—never described as "AI-generated."
 - **Simulated data:** Priya and Aarav, plus the 3-sec gym snap camera, remain client-side simulations with `localStorage` persistence (`v1 → v2` migration implemented).
 - **Visual browser QA:** Chrome remote debugging was unavailable in this environment, so live Chrome screenshots and console checks were deferred for manual verification before pushing.
+
+---
+
+## Round 3 — Real Backend (`real-backend` Branch)
+
+After committing the gym-pivot changes on `main` (`f7e8818`), we branched `real-backend` and added a 100% free-tier Supabase backend (Auth, Postgres, Realtime, Private Storage) while isolating the old local demo behind **`Try demo (sample data)`** on the login screen.
+
+### Scope & Cost Decisions
+- **1 pod per user**, max 3 members enforced in Postgres (`pg_advisory_xact_lock` trigger).
+- **No paid services / no custom SMTP:** "Confirm email" turned OFF; email password reset removed and listed under limitations (in-app password change while signed in is included).
+- **No avatar uploads:** initials badges only.
+- **Snap compression:** client-side canvas JPEG compression targeting `<= 200 KB` before private bucket upload (`pod-snaps`, 1-hour signed URLs, Day-2 blurred snaps withhold signed URLs until check-in).
+- **Server-enforced Pass the Baton:** request → accept/decline → bonus set completion (`token` spent only on accept; ring moves only on `complete_baton_bonus_set`; 2-token weekly cap + no same friend twice in a row enforced via Postgres RPCs).
+- **Honesty:** Live 3-account Supabase verification (invite, join, check-in, Baton accept/decline, outsider RLS block) has **not** yet been run because Karan will create the free Supabase project and add `.env` locally first.

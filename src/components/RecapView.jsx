@@ -12,6 +12,8 @@ export function RecapView({
   onAcceptChallenge,
   onJumpToDay7,
   onToast,
+  realMode = false,
+  podName = POD_META.name,
 }) {
   const [sharing, setSharing] = useState(false)
   const [sharedStatus, setSharedStatus] = useState(null)
@@ -24,7 +26,7 @@ export function RecapView({
     setSharing(true)
     try {
       const blob = await renderStoryCardBlob({
-        podName: POD_META.name,
+        podName,
         stats,
         challengeTitle: activeChallenge.title,
       })
@@ -39,7 +41,7 @@ export function RecapView({
         try {
           await navigator.share({
             files: [file],
-            title: `${POD_META.name} · Week 1 Recap`,
+            title: `${podName} · Week 1 Recap`,
             text: `We hit ${stats.daysHit}/7 gym days together on Tether. ${POD_META.tagline}`,
           })
           setSharedStatus('Shared to Story via your device share sheet!')
@@ -96,15 +98,17 @@ export function RecapView({
             </div>
           </div>
 
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.97 }}
-            onClick={onJumpToDay7}
-            className="btn-lime w-full min-h-[48px] rounded-2xl mt-5 flex items-center justify-center gap-2 text-xs cursor-pointer"
-          >
-            <Sparkles className="h-4 w-4" />
-            Demo: Jump to Day 7 Recap
-          </motion.button>
+          {!realMode && (
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.97 }}
+              onClick={onJumpToDay7}
+              className="btn-lime w-full min-h-[48px] rounded-2xl mt-5 flex items-center justify-center gap-2 text-xs cursor-pointer"
+            >
+              <Sparkles className="h-4 w-4" />
+              Demo: Jump to Day 7 Recap
+            </motion.button>
+          )}
         </section>
 
         <section className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#131814] p-4">
@@ -142,7 +146,7 @@ export function RecapView({
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#A3FF12]">
                 Tether · Week 1 Gym Recap
               </p>
-              <h1 className="text-2xl font-extrabold tracking-tight text-[#F4F6F4] mt-1">{POD_META.name}</h1>
+              <h1 className="text-2xl font-extrabold tracking-tight text-[#F4F6F4] mt-1">{podName}</h1>
             </div>
             <span className="rounded-full bg-[rgba(163,255,18,0.16)] border border-[rgba(163,255,18,0.35)] px-2.5 py-1 text-[10px] font-bold text-[#A3FF12] shrink-0">
               Day 7

@@ -4,7 +4,12 @@ import { ArrowRight, Check, Info, Sparkles } from 'lucide-react'
 import { generateRuleBasedPlan, QUIT_REASONS, STARTING_LEVELS } from '../data/plans'
 import { POD_META } from '../data/podSeed'
 
-export function OnboardingView({ initialLevelId, initialQuitReasonId, onComplete }) {
+export function OnboardingView({
+  initialLevelId,
+  initialQuitReasonId,
+  onComplete,
+  submitLabel = 'Lock my gym plan & invite pod',
+}) {
   const [levelId, setLevelId] = useState(initialLevelId || 'never')
   const [quitReasonId, setQuitReasonId] = useState(initialQuitReasonId || 'unsure')
 
@@ -166,7 +171,7 @@ export function OnboardingView({ initialLevelId, initialQuitReasonId, onComplete
           onClick={() => onComplete(levelId, quitReasonId, true)}
           className="btn-lime w-full min-h-[52px] rounded-2xl flex items-center justify-center gap-2 text-sm cursor-pointer"
         >
-          Lock my gym plan & invite pod
+          {submitLabel}
           <ArrowRight className="h-4 w-4" />
         </motion.button>
       </div>
