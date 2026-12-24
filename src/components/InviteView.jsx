@@ -6,7 +6,7 @@ import { POD_META } from '../data/podSeed'
 export function InviteView({ inviteJoined, onToggleFriendJoined, onEnterPod, onBack, onToast }) {
   const [copied, setCopied] = useState(false)
   const shareUrl = `${window.location.origin}/${POD_META.invitePath}`
-  const shareText = `Join my 3-person pod "${POD_META.name}" on Tether (${POD_META.tagline}). Code: ${POD_META.code}`
+  const shareText = `Join my 3-person gym pod "${POD_META.name}" on Tether (${POD_META.tagline}). Code: ${POD_META.code}`
 
   const handleCopy = async () => {
     try {
@@ -78,10 +78,11 @@ export function InviteView({ inviteJoined, onToggleFriendJoined, onEnterPod, onB
         </div>
 
         <h1 className="text-[26px] font-extrabold tracking-tight text-[#F4F6F4] leading-[1.12]">
-          Summon {POD_META.name}
+          Invite your pod
         </h1>
         <p className="text-sm text-[#9CA3AF] mt-2 leading-relaxed">
-          3 friends = 100% shared energy ring. Send the code to your group chat—no follower counts, no public feed.
+          Drop this code into your group chat to fill <span className="text-[#F4F6F4] font-semibold">{POD_META.name}</span>.
+          Everyone follows their own beginner level—zero weight comparisons.
         </p>
 
         <div className="mt-5 rounded-3xl border border-[rgba(255,255,255,0.10)] bg-[#131814] p-4">
@@ -175,8 +176,8 @@ export function InviteView({ inviteJoined, onToggleFriendJoined, onEnterPod, onB
             >
               <Sparkles className="h-4 w-4 text-[#A3FF12] mt-0.5 shrink-0" />
               <p className="text-xs text-[#F4F6F4] leading-relaxed">
-                <strong>{POD_META.name}</strong> is locked in (3/3). Both friends are already checked in for today’s
-                demo so you can test the 67% → 100% ring right away.
+                <strong>{POD_META.name}</strong> is locked in (3/3). Both simulated friends already finished today’s plan
+                so you can test the 67% → 100% ring right away.
               </p>
             </motion.div>
           )}
@@ -190,7 +191,7 @@ export function InviteView({ inviteJoined, onToggleFriendJoined, onEnterPod, onB
           onClick={onEnterPod}
           className="btn-lime w-full min-h-[52px] rounded-2xl flex items-center justify-center gap-2 text-sm cursor-pointer"
         >
-          {joinedCount === 3 ? 'Enter 3AM Chai Walkers' : 'Simulate friends & enter pod'}
+          {joinedCount === 3 ? `Enter ${POD_META.name}` : 'Simulate friends & enter pod'}
           <ArrowRight className="h-4 w-4" />
         </motion.button>
       </div>

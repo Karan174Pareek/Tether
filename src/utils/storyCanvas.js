@@ -36,7 +36,7 @@ export function renderStoryCardBlob({ podName, stats, challengeTitle }) {
 
   ctx.fillStyle = '#9CA3AF'
   ctx.font = '600 32px "Plus Jakarta Sans", system-ui, sans-serif'
-  ctx.fillText('WEEK 1 POD RECAP', 96, 206)
+  ctx.fillText('WEEK 1 GYM RECAP', 96, 206)
 
   ctx.fillStyle = '#F4F6F4'
   ctx.font = '800 84px "Plus Jakarta Sans", system-ui, sans-serif'
@@ -44,7 +44,7 @@ export function renderStoryCardBlob({ podName, stats, challengeTitle }) {
 
   ctx.fillStyle = '#9CA3AF'
   ctx.font = '500 38px "Plus Jakarta Sans", system-ui, sans-serif'
-  ctx.fillText('Nobody drifts alone.', 96, 402)
+  ctx.fillText('Never walk into the gym alone.', 96, 402)
 
   const cx = 540
   const cy = 760
@@ -106,10 +106,10 @@ export function renderStoryCardBlob({ podName, stats, challengeTitle }) {
 
   ctx.fillStyle = '#9CA3AF'
   ctx.font = '600 28px "Plus Jakarta Sans", system-ui, sans-serif'
-  ctx.fillText('PERSONAL PROGRESS (NO CALORIES)', 136, progY + 72)
+  ctx.fillText('PERSONAL PROGRESS (NO WEIGHTS COMPARED)', 136, progY + 72)
   ctx.fillStyle = '#F4F6F4'
-  ctx.font = '800 68px "Plus Jakarta Sans", system-ui, sans-serif'
-  ctx.fillText(`${stats.startMin} min  →  ${stats.endMin} min`, 136, progY + 150)
+  ctx.font = '800 64px "Plus Jakarta Sans", system-ui, sans-serif'
+  ctx.fillText(`${stats.startSets} sets  →  ${stats.endSets} sets`, 136, progY + 150)
 
   const nextY = 1572
   drawRoundedRect(ctx, 96, nextY, 888, 174, 36)
@@ -120,14 +120,14 @@ export function renderStoryCardBlob({ podName, stats, challengeTitle }) {
 
   ctx.fillStyle = '#A3FF12'
   ctx.font = '700 26px "Plus Jakarta Sans", system-ui, sans-serif'
-  ctx.fillText('WEEK 2 CO-OP CHALLENGE', 136, nextY + 66)
+  ctx.fillText('WEEK 2 CO-OP GYM CHALLENGE', 136, nextY + 66)
   ctx.fillStyle = '#F4F6F4'
   ctx.font = '700 40px "Plus Jakarta Sans", system-ui, sans-serif'
   ctx.fillText(challengeTitle, 136, nextY + 128)
 
   ctx.fillStyle = '#9CA3AF'
   ctx.font = '500 28px "Plus Jakarta Sans", system-ui, sans-serif'
-  ctx.fillText('Sample demo data · 3AM Chai Walkers', 96, 1838)
+  ctx.fillText('Sample demo data · 3AM Iron Club', 96, 1838)
 
   return new Promise((resolve) => {
     canvas.toBlob((blob) => resolve(blob), 'image/png')

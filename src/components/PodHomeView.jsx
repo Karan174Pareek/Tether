@@ -2,40 +2,39 @@ import { motion } from 'motion/react'
 import {
   Award,
   CheckCircle2,
+  Dumbbell,
   EyeOff,
   Flame,
   HeartHandshake,
   LockOpen,
   Mic,
   Repeat2,
-  Sparkles,
-  Utensils,
 } from 'lucide-react'
 import { MOOD_OPTIONS, REACTION_OPTIONS } from '../data/plans'
 import { POD_META } from '../data/podSeed'
 import { EnergyRing } from './EnergyRing'
 
 function SimulatedSnapArt({ variant }) {
-  if (variant === 'sky') {
+  if (variant === 'cable') {
     return (
       <div className="h-24 w-full rounded-xl bg-gradient-to-br from-[#1d2e20] via-[#131814] to-[#2c1f16] border border-[rgba(255,255,255,0.06)] flex items-end justify-between p-3 relative overflow-hidden">
-        <div className="absolute top-3 right-4 h-10 w-10 rounded-full bg-[#FF6B35]/35 blur-md" />
+        <div className="absolute top-3 right-4 h-10 w-10 rounded-full bg-[#A3FF12]/28 blur-md" />
         <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-[#0A0D0B] to-transparent" />
         <span className="relative z-10 text-[10px] font-bold uppercase tracking-[0.14em] text-[#A3FF12]">
-          Simulated snap
+          Simulated gym snap
         </span>
-        <span className="relative z-10 text-xl">🌆</span>
+        <span className="relative z-10 text-xl">🏋️</span>
       </div>
     )
   }
 
   return (
     <div className="h-24 w-full rounded-xl bg-gradient-to-br from-[#281b15] via-[#131814] to-[#1a2617] border border-[rgba(255,255,255,0.06)] flex items-end justify-between p-3 relative overflow-hidden">
-      <div className="absolute top-2 left-5 h-9 w-9 rounded-full bg-[#A3FF12]/25 blur-md" />
+      <div className="absolute top-2 left-5 h-9 w-9 rounded-full bg-[#FF6B35]/30 blur-md" />
       <span className="relative z-10 text-[10px] font-bold uppercase tracking-[0.14em] text-[#FF6B35]">
-        Simulated snap
+        Simulated gym snap
       </span>
-      <span className="relative z-10 text-xl">🏋️</span>
+      <span className="relative z-10 text-xl">🧘</span>
     </div>
   )
 }
@@ -61,22 +60,22 @@ export function PodHomeView({
 
   const isDone = state.karan.status !== 'pending'
 
-  let nudgeText = `${POD_META.name}: Priya & Aarav hit 100%. One ${currentDayPlan.minutes}-min step locks today at 100%.`
+  let nudgeText = `${POD_META.name}: Priya & Aarav hit 100% of their own plans. Finish ${currentDayPlan.exercises.length} guided moves to lock today.`
   let nudgeTone = 'lime'
   if (state.missedDayActive && !isDone) {
-    nudgeText = 'Missed yesterday? Zero guilt. Mercy Mode dropped today to 5 minutes.'
+    nudgeText = 'Missed yesterday? Zero guilt. Mercy Mode gives you a 5-min stretch or easy treadmill walk.'
     nudgeTone = 'coral'
   } else if (snapsBlurred) {
-    nudgeText = 'Day 2 unlock: check in (or take a Mercy Save) to unblur Priya & Aarav’s snaps.'
+    nudgeText = 'Day 2 unlock: finish your guided sets (or a Mercy Save) to unblur Priya & Aarav’s gym snaps.'
     nudgeTone = 'lime'
   } else if (state.karan.status === 'rescued' && state.lastRescueEvent) {
     nudgeText = `${state.lastRescueEvent.friendName} earned Clutch Saver: "${state.lastRescueEvent.reply}"`
     nudgeTone = 'coral'
   } else if (state.karan.status === 'mercy') {
-    nudgeText = 'Mercy Save logged. You kept the pod warm without burning out.'
+    nudgeText = 'Mercy Save logged. You kept the gym habit warm without guilt.'
     nudgeTone = 'coral'
   } else if (state.karan.status === 'done') {
-    nudgeText = 'Pod ring locked at 100%. Zero calories tracked, 100% effort shared.'
+    nudgeText = '3AM Iron Club ring locked at 100%. Zero weights or calories compared.'
     nudgeTone = 'lime'
   }
 
@@ -118,7 +117,9 @@ export function PodHomeView({
               Today · Day {state.day} ({plan.planName})
             </p>
             <p className="text-sm font-bold text-[#F4F6F4] mt-0.5 truncate">
-              {state.missedDayActive && !isDone ? '5-min Mercy Save goal' : `${currentDayPlan.minutes} min · ${currentDayPlan.title}`}
+              {state.missedDayActive && !isDone
+                ? '5-min stretch or treadmill walk'
+                : `${currentDayPlan.title} · ${currentDayPlan.exercises.length} moves`}
             </p>
           </div>
           <button
@@ -126,7 +127,7 @@ export function PodHomeView({
             onClick={onOpenOnboarding}
             className="text-[10px] font-semibold text-[#9CA3AF] hover:text-[#A3FF12] shrink-0 cursor-pointer"
           >
-            Change plan
+            Edit plan
           </button>
         </div>
 
@@ -137,14 +138,14 @@ export function PodHomeView({
             onClick={onOpenCheckIn}
             className="btn-lime min-h-[48px] rounded-2xl flex items-center justify-center gap-1.5 text-xs px-3 cursor-pointer"
           >
-            {isDone ? <CheckCircle2 className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
+            {isDone ? <CheckCircle2 className="h-4 w-4" /> : <Dumbbell className="h-4 w-4" />}
             {state.karan.status === 'done'
-              ? 'Update Check-In'
+              ? 'View / Redo Sets'
               : state.karan.status === 'mercy'
-                ? 'Upgrade to Full'
+                ? 'Do Full Workout'
                 : state.karan.status === 'rescued'
-                  ? 'Log Bonus Win'
-                  : 'Check In'}
+                  ? 'Log Bonus Workout'
+                  : 'Start Workout'}
           </motion.button>
 
           <motion.button
@@ -177,7 +178,12 @@ export function PodHomeView({
                 <p className="text-xs font-bold text-[#F4F6F4]">
                   Karan (You) {karanMood ? karanMood.emoji : ''}
                 </p>
-                <p className="text-[10px] text-[#9CA3AF]">Checked in · {state.karan.checkIn.timestamp}</p>
+                <p className="text-[10px] text-[#9CA3AF]">
+                  {state.karan.checkIn.setsDone}/{state.karan.checkIn.setsTotal} sets · {state.karan.checkIn.timestamp}
+                  {state.karan.checkIn.easierUsed > 0
+                    ? ` · ${state.karan.checkIn.easierUsed} easier swap${state.karan.checkIn.easierUsed > 1 ? 's' : ''}`
+                    : ''}
+                </p>
               </div>
             </div>
             <span className="rounded-full bg-[#A3FF12]/16 text-[#A3FF12] px-2 py-0.5 text-[10px] font-bold tabular-nums">
@@ -188,25 +194,9 @@ export function PodHomeView({
           {state.karan.checkIn.snapPhotoUrl && (
             <img
               src={state.karan.checkIn.snapPhotoUrl}
-              alt="Your check-in snap"
+              alt="Your gym snap"
               className="mt-2.5 h-28 w-full object-cover rounded-xl"
             />
-          )}
-
-          {state.karan.checkIn.voiceNote && (
-            <div className="mt-2.5 flex items-center gap-2 rounded-xl bg-[#0A0D0B] px-3 py-2 text-[11px] text-[#F4F6F4]">
-              <Mic className="h-3.5 w-3.5 text-[#A3FF12] shrink-0" />
-              <span className="truncate">{state.karan.checkIn.voiceNote}</span>
-            </div>
-          )}
-
-          {state.karan.checkIn.foodSample && (
-            <div className="mt-2 flex items-center gap-2 rounded-xl bg-[#0A0D0B] px-3 py-2 text-[11px] text-[#9CA3AF]">
-              <Utensils className="h-3.5 w-3.5 text-[#FF6B35] shrink-0" />
-              <span className="truncate">
-                <strong className="text-[#F4F6F4]">{state.karan.checkIn.foodSample.label}</strong> · zero calorie math
-              </span>
-            </div>
           )}
         </motion.section>
       )}
@@ -279,7 +269,11 @@ export function PodHomeView({
 
               <div className="relative rounded-xl overflow-hidden">
                 <div
-                  className={snapsBlurred ? 'blur-md scale-[1.03] select-none pointer-events-none transition-all duration-500' : 'transition-all duration-500'}
+                  className={
+                    snapsBlurred
+                      ? 'blur-md scale-[1.03] select-none pointer-events-none transition-all duration-500'
+                      : 'transition-all duration-500'
+                  }
                 >
                   <SimulatedSnapArt variant={friend.snapVariant} />
                   <p className="text-xs text-[#F4F6F4] mt-2.5 leading-relaxed">{friend.caption}</p>
@@ -287,7 +281,7 @@ export function PodHomeView({
                     <Mic className="h-3 w-3 text-[#A3FF12] shrink-0" />
                     <span className="truncate">{friend.voiceLabel}</span>
                   </div>
-                  <p className="text-[10px] text-[#9CA3AF] mt-1">{friend.foodNote}</p>
+                  <p className="text-[10px] text-[#9CA3AF] mt-1">{friend.planNote}</p>
                 </div>
 
                 {snapsBlurred && (

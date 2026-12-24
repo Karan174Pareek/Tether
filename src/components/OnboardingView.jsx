@@ -5,8 +5,8 @@ import { generateRuleBasedPlan, QUIT_REASONS, STARTING_LEVELS } from '../data/pl
 import { POD_META } from '../data/podSeed'
 
 export function OnboardingView({ initialLevelId, initialQuitReasonId, onComplete }) {
-  const [levelId, setLevelId] = useState(initialLevelId || 'couch')
-  const [quitReasonId, setQuitReasonId] = useState(initialQuitReasonId || 'boring')
+  const [levelId, setLevelId] = useState(initialLevelId || 'never')
+  const [quitReasonId, setQuitReasonId] = useState(initialQuitReasonId || 'unsure')
 
   const previewPlan = useMemo(() => generateRuleBasedPlan(levelId, quitReasonId), [levelId, quitReasonId])
 
@@ -25,16 +25,16 @@ export function OnboardingView({ initialLevelId, initialQuitReasonId, onComplete
         </div>
 
         <h1 className="text-[26px] font-extrabold tracking-tight text-[#F4F6F4] leading-[1.12]">
-          Two quick picks. One honest 7-day start.
+          No wandering. Your first 7 gym days, mapped out.
         </h1>
         <p className="text-sm text-[#9CA3AF] mt-2 leading-relaxed">
-          No calorie math. No 5 AM guilt. Your answers shape a gentle 7-day ramp for{' '}
-          <span className="text-[#F4F6F4] font-semibold">{POD_META.name}</span>.
+          Two quick picks build a calm, guided gym plan for <span className="text-[#F4F6F4] font-semibold">{POD_META.name}</span>.
+          No weights compared. No calories tracked.
         </p>
 
         <section className="mt-6" aria-labelledby="q1-heading">
           <p id="q1-heading" className="text-xs font-bold uppercase tracking-[0.14em] text-[#F4F6F4] mb-2.5">
-            1. Where are you starting from?
+            1. How familiar is the gym?
           </p>
           <div className="space-y-2">
             {STARTING_LEVELS.map((option) => {
@@ -122,12 +122,12 @@ export function OnboardingView({ initialLevelId, initialQuitReasonId, onComplete
             <div>
               <p className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#A3FF12]">
                 <Sparkles className="h-3 w-3" />
-                Live 7-Day Preview (Rule-based)
+                Live 7-Day Gym Preview (Rule-based)
               </p>
               <h2 className="text-base font-bold text-[#F4F6F4] mt-1">{previewPlan.planName}</h2>
             </div>
             <span className="rounded-full bg-[#181F1A] border border-[rgba(255,255,255,0.08)] px-2.5 py-1 text-[11px] font-bold text-[#F4F6F4] tabular-nums shrink-0">
-              {previewPlan.startMinutes}m → {previewPlan.endMinutes}m
+              {previewPlan.startSets} → {previewPlan.endSets} sets
             </span>
           </div>
 
@@ -140,19 +140,21 @@ export function OnboardingView({ initialLevelId, initialQuitReasonId, onComplete
                 className="flex items-center justify-between gap-3 rounded-xl bg-[#0A0D0B] border border-[rgba(255,255,255,0.06)] px-3 py-2"
               >
                 <div className="min-w-0 flex items-center gap-2.5">
-                  <span className="text-[11px] font-bold text-[#A3FF12] tabular-nums w-8 shrink-0">D{d.day}</span>
+                  <span className="text-[11px] font-bold text-[#A3FF12] tabular-nums w-7 shrink-0">D{d.day}</span>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold text-[#F4F6F4] truncate">{d.title}</p>
                     <p className="text-[10px] text-[#9CA3AF] truncate">{d.note}</p>
                   </div>
                 </div>
-                <span className="text-[11px] font-bold text-[#F4F6F4] tabular-nums shrink-0">{d.minutes}m</span>
+                <span className="text-[11px] font-bold text-[#F4F6F4] tabular-nums shrink-0">
+                  {d.exercises.length} moves
+                </span>
               </div>
             ))}
           </div>
 
           <p className="mt-3 text-[11px] text-[#9CA3AF] rounded-xl bg-[#181F1A] px-3 py-2 border border-[rgba(255,255,255,0.06)]">
-            {previewPlan.foodTip}
+            {previewPlan.safetyNote}
           </p>
         </motion.section>
       </div>
@@ -164,7 +166,7 @@ export function OnboardingView({ initialLevelId, initialQuitReasonId, onComplete
           onClick={() => onComplete(levelId, quitReasonId, true)}
           className="btn-lime w-full min-h-[52px] rounded-2xl flex items-center justify-center gap-2 text-sm cursor-pointer"
         >
-          Lock my 7-day plan & invite pod
+          Lock my gym plan & invite pod
           <ArrowRight className="h-4 w-4" />
         </motion.button>
       </div>

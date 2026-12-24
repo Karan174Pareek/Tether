@@ -30,7 +30,7 @@ export default function App() {
     openOnboardingEdit,
     openInviteSheet,
     setActiveTab,
-    submitCheckIn,
+    submitWorkoutCheckIn,
     passTheBaton,
     completeMercySave,
     toggleReaction,
@@ -45,9 +45,17 @@ export default function App() {
   const [batonOpen, setBatonOpen] = useState(false)
   const [demoOpen, setDemoOpen] = useState(false)
   const [confettiCount, setConfettiCount] = useState(0)
+  const [demoTickAllSignal, setDemoTickAllSignal] = useState(0)
+
+  const handleDemoTickAllSets = () => {
+    if (state.screen !== 'app') enterPod()
+    setActiveTab('pod')
+    setDemoTickAllSignal((n) => n + 1)
+    setCheckInOpen(true)
+  }
 
   const handleCheckInSubmit = (payload) => {
-    submitCheckIn(payload)
+    submitWorkoutCheckIn(payload)
     setConfettiCount((c) => c + 1)
   }
 
@@ -249,6 +257,7 @@ export default function App() {
         onClose={() => setCheckInOpen(false)}
         dayPlan={currentDayPlan}
         onSubmit={handleCheckInSubmit}
+        demoTickAllSignal={demoTickAllSignal}
       />
 
       <PassBatonSheet
@@ -256,6 +265,7 @@ export default function App() {
         onClose={() => setBatonOpen(false)}
         friends={state.friends}
         rescueTokens={state.rescueTokens}
+        lastRescuerId={state.lastRescuerId}
         onSend={handlePassBaton}
       />
 
@@ -268,6 +278,7 @@ export default function App() {
         onSimulateMissedDay={simulateMissedDay}
         onJumpToDay2={() => jumpToDay(2)}
         onJumpToDay7={() => jumpToDay(7)}
+        onDemoTickAllSets={handleDemoTickAllSets}
         onOpenOnboarding={openOnboardingEdit}
         onOpenInvite={openInviteSheet}
       />

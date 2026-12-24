@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
 import { Check, CheckCircle2, HeartHandshake, ShieldCheck, Sparkles } from 'lucide-react'
+import { MERCY_OPTIONS } from '../data/plans'
 
 export function MercyView({ state, plan, onCompleteMercy, onSimulateMissedDay, onGoToPod }) {
-  const options = plan.mercyOptions
-  const [selectedId, setSelectedId] = useState(options[0]?.id)
-  const selectedOption = options.find((o) => o.id === selectedId) || options[0]
+  const [selectedId, setSelectedId] = useState(MERCY_OPTIONS[0].id)
+  const selectedOption = MERCY_OPTIONS.find((o) => o.id === selectedId) || MERCY_OPTIONS[0]
   const mercyDone = state.karan.status === 'mercy'
 
   return (
@@ -22,39 +22,41 @@ export function MercyView({ state, plan, onCompleteMercy, onSimulateMissedDay, o
 
         <h1 className="text-2xl font-extrabold tracking-tight text-[#F4F6F4] mt-3 leading-tight">
           {mercyDone
-            ? 'Mercy Save locked. You showed up anyway.'
+            ? 'Mercy Save locked. Zero guilt.'
             : state.missedDayActive
-              ? 'Yesterday slipped. Today only takes 5 minutes.'
-              : 'Bad days shrink the bar. They never wipe you out.'}
+              ? 'Missed yesterday? 5 calm minutes is enough.'
+              : 'Bad days shrink the workout. They never kick you out.'}
         </h1>
         <p className="text-xs text-[#9CA3AF] mt-2 leading-relaxed">
           {mercyDone
-            ? 'Your 5-minute Mercy Save counts honestly toward the pod ring at 100%, tagged so nobody pretends it was a 30-min grind.'
-            : 'When you miss a day, Tether drops tomorrow’s target to 5 calm minutes. Complete it to keep the pod ring intact and unlock blurred Day-2 snaps.'}
+            ? 'Your 5-minute stretch or easy treadmill walk counts honestly toward the pod ring at 100%, tagged as a Mercy Save in Recap.'
+            : 'After a missed day, swap the full gym session for a 5-minute stretch or easy treadmill walk. Complete it to keep the pod ring intact and unlock blurred Day-2 snaps.'}
         </p>
 
         <div className="mt-4 flex items-center gap-3 rounded-2xl bg-[#0A0D0B] border border-[rgba(255,255,255,0.08)] p-3.5">
           <div className="text-center pr-3 border-r border-[rgba(255,255,255,0.08)]">
             <p className="text-[10px] uppercase tracking-[0.12em] text-[#9CA3AF]">Usual</p>
-            <p className="text-lg font-extrabold text-[#9CA3AF] line-through tabular-nums">{plan.endMinutes}m</p>
+            <p className="text-lg font-extrabold text-[#9CA3AF] line-through tabular-nums">
+              {plan.endSets} sets
+            </p>
           </div>
           <div className="text-center pr-3 border-r border-[rgba(255,255,255,0.08)]">
             <p className="text-[10px] uppercase tracking-[0.12em] text-[#FF6B35]">Mercy</p>
             <p className="text-2xl font-extrabold text-[#FF6B35] tabular-nums">5m</p>
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-bold text-[#F4F6F4]">Honest badge, real win</p>
-            <p className="text-[11px] text-[#9CA3AF]">Tagged as “Mercy Save” in Recap</p>
+            <p className="text-xs font-bold text-[#F4F6F4]">Stretch or easy walk</p>
+            <p className="text-[11px] text-[#9CA3AF]">Tagged honestly as “Mercy Save”</p>
           </div>
         </div>
       </section>
 
       <section>
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#F4F6F4] mb-2.5 px-0.5">
-          Pick one tiny 5-min option
+          Pick your 5-min reset
         </p>
         <div className="space-y-2.5">
-          {options.map((opt) => {
+          {MERCY_OPTIONS.map((opt) => {
             const active = selectedId === opt.id
             return (
               <motion.button
@@ -123,8 +125,7 @@ export function MercyView({ state, plan, onCompleteMercy, onSimulateMissedDay, o
       <div className="rounded-2xl border border-[rgba(255,255,255,0.06)] bg-[#0A0D0B] p-3.5 flex items-start gap-2.5 text-[11px] text-[#9CA3AF]">
         <ShieldCheck className="h-4 w-4 text-[#A3FF12] shrink-0 mt-0.5" />
         <p className="leading-relaxed">
-          Safety note: Tether never recommends extreme diets or skipping rest. Feeling unwell or injured? Rest first—your
-          pod will be here tomorrow.
+          Safety note: No medical claims. If you feel dizzy, injured, or unwell, rest first—your pod stays intact.
         </p>
       </div>
     </div>

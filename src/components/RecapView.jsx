@@ -34,13 +34,13 @@ export function RecapView({
         return
       }
 
-      const file = new File([blob], 'tether-week1-recap.png', { type: 'image/png' })
+      const file = new File([blob], 'tether-iron-club-recap.png', { type: 'image/png' })
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({
             files: [file],
             title: `${POD_META.name} · Week 1 Recap`,
-            text: `We hit ${stats.daysHit}/7 days together on Tether. ${POD_META.tagline}`,
+            text: `We hit ${stats.daysHit}/7 gym days together on Tether. ${POD_META.tagline}`,
           })
           setSharedStatus('Shared to Story via your device share sheet!')
           onToast('Story card shared!')
@@ -53,7 +53,7 @@ export function RecapView({
       const url = URL.createObjectURL(blob)
       const anchor = document.createElement('a')
       anchor.href = url
-      anchor.download = 'tether-week1-recap.png'
+      anchor.download = 'tether-iron-club-recap.png'
       document.body.appendChild(anchor)
       anchor.click()
       document.body.removeChild(anchor)
@@ -75,11 +75,11 @@ export function RecapView({
           </div>
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#A3FF12] mt-4">Day 7 Unlock</p>
           <h1 className="text-xl font-extrabold text-[#F4F6F4] mt-1">
-            Your Week 1 Story unlocks on Day 7
+            Your Week 1 Gym Story unlocks on Day 7
           </h1>
           <p className="text-xs text-[#9CA3AF] mt-2 leading-relaxed max-w-[280px] mx-auto">
-            Keep checking in with Priya & Aarav. On Day 7 you’ll unlock your shareable Story card, Clutch Saver stats,
-            and a new Week 2 co-op challenge.
+            Keep showing up with Priya & Aarav. On Day 7 you’ll unlock your shareable Story card, Clutch Saver stats,
+            and a new Week 2 co-op gym challenge.
           </p>
 
           <div className="mt-5">
@@ -110,9 +110,9 @@ export function RecapView({
         <section className="rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#131814] p-4">
           <p className="text-xs font-bold text-[#F4F6F4]">What’s inside your Recap</p>
           <ul className="mt-2.5 space-y-2 text-xs text-[#9CA3AF]">
-            <li>• Pod days hit together (no raw calories)</li>
+            <li>• Pod days hit together (no weights or calories compared)</li>
             <li>• Clutch Saves & Top Saver shout-out</li>
-            <li>• Personal ramp: {stats.startMin} min → {stats.endMin} min</li>
+            <li>• Personal ramp: {stats.startSets} sets → {stats.endSets} sets</li>
             <li>• Exportable 1080×1920 PNG Story card</li>
           </ul>
         </section>
@@ -140,7 +140,7 @@ export function RecapView({
           <div className="flex items-center justify-between gap-2">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#A3FF12]">
-                Tether · Week 1 Recap
+                Tether · Week 1 Gym Recap
               </p>
               <h1 className="text-2xl font-extrabold tracking-tight text-[#F4F6F4] mt-1">{POD_META.name}</h1>
             </div>
@@ -174,7 +174,7 @@ export function RecapView({
               </div>
             </div>
             <span className="rounded-full bg-[rgba(255,107,53,0.16)] px-2.5 py-1 text-[10px] font-bold text-[#FF6B35]">
-              Clutch MVP
+              Bonus Set MVP
             </span>
           </div>
 
@@ -186,11 +186,11 @@ export function RecapView({
                   Personal Progress
                 </p>
                 <p className="text-lg font-extrabold text-[#F4F6F4] tabular-nums">
-                  {stats.startMin} min → {stats.endMin} min
+                  {stats.startSets} sets → {stats.endSets} sets
                 </p>
               </div>
             </div>
-            <span className="text-[10px] font-semibold text-[#9CA3AF]">No calories</span>
+            <span className="text-[10px] font-semibold text-[#9CA3AF]">No weights</span>
           </div>
 
           {stats.usesSimulatedWeekHistory && (
@@ -226,7 +226,7 @@ export function RecapView({
 
       <section className="rounded-3xl border border-[rgba(255,255,255,0.08)] bg-[#131814] p-4">
         <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#A3FF12]">Next up · Week 2</p>
-        <h2 className="text-base font-extrabold text-[#F4F6F4] mt-1">Pick a new co-op challenge</h2>
+        <h2 className="text-base font-extrabold text-[#F4F6F4] mt-1">New co-op gym challenge</h2>
         <div className="mt-3 space-y-2">
           {WEEK_TWO_CHALLENGES.map((ch) => {
             const active = state.week2ChallengeId === ch.id
@@ -264,7 +264,7 @@ export function RecapView({
           ) : (
             <>
               <Sparkles className="h-4 w-4 text-[#A3FF12]" />
-              Accept Week 2 Challenge
+              Accept Week 2 Gym Challenge
             </>
           )}
         </motion.button>

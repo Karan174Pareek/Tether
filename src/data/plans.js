@@ -1,183 +1,397 @@
 export const STARTING_LEVELS = [
   {
-    id: 'couch',
-    label: 'Just off the couch',
-    shortLabel: 'Fresh start',
-    hint: 'Zero streak right now. Short wins first.',
-    baseMinutes: 5,
-    peakMinutes: 12,
-    tag: 'Gentle ramp',
+    id: 'never',
+    label: 'Never been',
+    shortLabel: 'Day 1 rookie',
+    hint: 'Machines feel confusing. Start simple and private.',
+    setsPerExercise: 2,
+    tag: 'Zero-intimidation',
   },
   {
-    id: 'walker',
-    label: 'Occasional walker',
-    shortLabel: 'Moving a bit',
-    hint: 'A walk or stretch once or twice a week.',
-    baseMinutes: 10,
-    peakMinutes: 18,
-    tag: 'Steady groove',
+    id: 'few-times',
+    label: 'Been a few times',
+    shortLabel: 'Warming up',
+    hint: 'Walked inside before, want a repeatable plan.',
+    setsPerExercise: 2,
+    tag: 'Steady build',
   },
   {
     id: 'consistent',
     label: 'Getting consistent',
-    shortLabel: 'Building rhythm',
-    hint: 'Showing up often, want friends to stick with it.',
-    baseMinutes: 18,
-    peakMinutes: 28,
-    tag: 'Momentum lock',
+    shortLabel: 'Building groove',
+    hint: 'Going most weeks, want friends to keep it locked.',
+    setsPerExercise: 3,
+    tag: 'Consistency lock',
   },
 ]
 
 export const QUIT_REASONS = [
   {
+    id: 'unsure',
+    label: "Don't know what to do",
+    shortLabel: 'Guided clarity',
+    hint: 'I wander around machines and leave early.',
+    strategy: 'Clear machine + dumbbell stations with simple steps and mistake checks',
+  },
+  {
+    id: 'awkward',
+    label: 'Feel awkward alone',
+    shortLabel: 'Low-spotlight',
+    hint: 'It feels like everyone is watching my form.',
+    strategy: 'Quiet corner moves, friend check-in nudges, and zero weight comparisons',
+  },
+  {
     id: 'no-time',
     label: 'No time',
-    shortLabel: 'Packed days',
-    hint: 'Classes, work, or commutes squeeze everything out.',
-    strategy: 'Micro-bursts under your normal break time',
-  },
-  {
-    id: 'boring',
-    label: 'Boring alone',
-    shortLabel: 'Needs company',
-    hint: 'Doing reps solo feels like silent homework.',
-    strategy: 'Music, call-and-walk, and friend-snap nudges',
-  },
-  {
-    id: 'tiring',
-    label: 'Too tiring',
-    shortLabel: 'Burns out fast',
-    hint: 'Day 1 goes too hard, Day 3 feels impossible.',
-    strategy: 'Low-drain movement with built-in breathers',
+    shortLabel: 'Express 20m',
+    hint: 'Long gym splits clash with classes or work.',
+    strategy: 'Tight 3-exercise stations with crisp 45s rest timers',
   },
 ]
 
-const ACTIVITY_BANK = {
-  'couch:no-time': [
-    { title: 'Hallway / balcony loop', note: 'Before checking your phone twice.' },
-    { title: 'Stairs once + water break', note: 'No gym outfit needed.' },
-    { title: 'Desk & neck reset', note: 'Roll shoulders between lectures.' },
-    { title: 'Chai-run fast walk', note: 'Park slightly further than usual.' },
-    { title: 'One-song pace & stretch', note: 'Pick a track under 4 min, loop it.' },
-    { title: 'Evening terrace stroll', note: 'Let the day settle with fresh air.' },
-    { title: 'Pod Victory Loop', note: 'Lock Day 7 and unlock your story card.' },
+export const EXERCISE_LIBRARY = {
+  gobletSquat: {
+    id: 'gobletSquat',
+    name: 'Goblet Squat',
+    station: 'Quiet floor mat · 1 light dumbbell',
+    defaultSets: 2,
+    defaultReps: '8–10 reps',
+    restSeconds: 60,
+    steps: [
+      'Hold one light dumbbell close to your chest.',
+      'Sit hips down and back, keeping chest tall.',
+      'Press through both feet to stand up slowly.',
+    ],
+    mistake: 'Letting knees collapse inward or rounding your lower back.',
+    easier: {
+      name: 'Bodyweight Squat (Free Floor)',
+      reps: '8 slow reps',
+      tip: 'Find any open floor spot—arms out front, sit down partway, stand up slow.',
+    },
+  },
+  chestPressMachine: {
+    id: 'chestPressMachine',
+    name: 'Seated Chest Press Machine',
+    station: 'Selector machine · chest zone',
+    defaultSets: 2,
+    defaultReps: '10 reps',
+    restSeconds: 60,
+    steps: [
+      'Line handles up with the middle of your chest.',
+      'Press forward smoothly without locking elbows hard.',
+      'Return slowly for 2 seconds with shoulders relaxed.',
+    ],
+    mistake: 'Shrugging shoulders upward or letting the stack slam down.',
+    easier: {
+      name: 'Wall Push-Ups (No Equipment)',
+      reps: '8–10 slow reps',
+      tip: 'Hands flat on any clear wall, lower chest gently toward it, then push away.',
+    },
+  },
+  latPulldown: {
+    id: 'latPulldown',
+    name: 'Lat Pulldown',
+    station: 'Cable machine · wide bar',
+    defaultSets: 2,
+    defaultReps: '10 reps',
+    restSeconds: 60,
+    steps: [
+      'Lock thighs under the pad, grip bar wide.',
+      'Pull elbows down gently toward your sides.',
+      'Control the bar back up until arms straighten.',
+    ],
+    mistake: 'Leaning way back and swinging your torso to yank the bar.',
+    easier: {
+      name: 'Floor Prone Pull-Down Squeeze',
+      reps: '10 slow squeezes',
+      tip: 'Lie face down on a mat, lift chest slightly, and pull elbows toward ribs.',
+    },
+  },
+  seatedRow: {
+    id: 'seatedRow',
+    name: 'Seated Cable Row',
+    station: 'Low cable · V-handle',
+    defaultSets: 2,
+    defaultReps: '10 reps',
+    restSeconds: 60,
+    steps: [
+      'Sit tall with feet braced and spine neutral.',
+      'Pull handle toward your belly, squeezing back gently.',
+      'Extend arms slowly without slumping forward.',
+    ],
+    mistake: 'Rocking back and forth instead of using your upper back.',
+    easier: {
+      name: 'Standing T-Squeeze (No Equipment)',
+      reps: '12 gentle reps',
+      tip: 'Open arms wide in a quiet corner and squeeze shoulder blades together for 2s.',
+    },
+  },
+  legPress: {
+    id: 'legPress',
+    name: 'Seated Leg Press',
+    station: 'Leg machine · lower body',
+    defaultSets: 2,
+    defaultReps: '10 reps',
+    restSeconds: 60,
+    steps: [
+      'Plant feet shoulder-width in the platform center.',
+      'Push legs smooth with a soft knee bend.',
+      'Lower slowly while keeping lower back glued flat.',
+    ],
+    mistake: 'Locking knees straight at the top of the push.',
+    easier: {
+      name: 'Wall Sit Hold (No Equipment)',
+      reps: '20–30 sec hold',
+      tip: 'Slide back flat against any quiet wall and hold knees partway bent.',
+    },
+  },
+  gluteBridge: {
+    id: 'gluteBridge',
+    name: 'Floor Glute Bridge',
+    station: 'Quiet stretching mat',
+    defaultSets: 2,
+    defaultReps: '12 reps',
+    restSeconds: 45,
+    steps: [
+      'Lie on your back, knees bent, feet flat.',
+      'Press heels down and lift hips straight.',
+      'Pause 1 second at top, then lower calmly.',
+    ],
+    mistake: 'Arching your lower back too high at the top.',
+    easier: {
+      name: 'Half-Range Heel Press (Mat Only)',
+      reps: '8 calm reps',
+      tip: 'Lift hips just a couple inches off the mat and stay steady.',
+    },
+  },
+  shoulderPress: {
+    id: 'shoulderPress',
+    name: 'Seated Dumbbell Shoulder Press',
+    station: 'Upright bench · light dumbbells',
+    defaultSets: 2,
+    defaultReps: '8–10 reps',
+    restSeconds: 60,
+    steps: [
+      'Start light dumbbells at ear height, back braced.',
+      'Press tall overhead smoothly while exhaling.',
+      'Lower back to ear height under control.',
+    ],
+    mistake: 'Flaring elbows straight out or arching your lower back.',
+    easier: {
+      name: 'Standing Wall Angels (No Equipment)',
+      reps: '8 slow slides',
+      tip: 'Back against a clear wall, glide arms up into a Y and back down slowly.',
+    },
+  },
+  deadBug: {
+    id: 'deadBug',
+    name: 'Dead Bug Core Hold',
+    station: 'Quiet stretching mat',
+    defaultSets: 2,
+    defaultReps: '6 per side',
+    restSeconds: 45,
+    steps: [
+      'Lie flat, arms up, knees bent at 90 degrees.',
+      'Press lower back softly toward the mat.',
+      'Lower opposite arm and heel, then return slowly.',
+    ],
+    mistake: 'Rushing so your lower back pops off the floor.',
+    easier: {
+      name: 'Alternating Heel Taps (Mat Only)',
+      reps: '6 slow taps/side',
+      tip: 'Keep hands resting flat and tap one heel down at a time.',
+    },
+  },
+  inclineWalk: {
+    id: 'inclineWalk',
+    name: 'Easy Incline Treadmill Walk',
+    station: 'Treadmill · low speed',
+    defaultSets: 1,
+    defaultReps: '6–8 min',
+    restSeconds: 30,
+    steps: [
+      'Pick an easy pace where you can talk comfortably.',
+      'Bump incline slightly (2–4%) and walk tall.',
+      'Drop incline to 0% for the last minute.',
+    ],
+    mistake: 'Cranking speed too high or hanging off the handrails.',
+    easier: {
+      name: 'Easy March / Floor Walk (5 min)',
+      reps: '5 easy minutes',
+      tip: 'Skip the line—march lightly in place or walk a quiet corridor loop.',
+    },
+  },
+  dumbbellCurl: {
+    id: 'dumbbellCurl',
+    name: 'Supported Dumbbell Curl',
+    station: 'Corner bench · light dumbbells',
+    defaultSets: 2,
+    defaultReps: '10 reps',
+    restSeconds: 45,
+    steps: [
+      'Pin upper arms calmly beside your ribs.',
+      'Curl light dumbbells smoothly toward your shoulders.',
+      'Lower slowly for 2 seconds without swinging.',
+    ],
+    mistake: 'Swinging hips forward to heave heavy weights up.',
+    easier: {
+      name: 'Standing Wall Palm Press (No Weights)',
+      reps: '6 × 5 sec hold',
+      tip: 'Press palms gently upward against a door frame or underside of a railing.',
+    },
+  },
+  cableTricep: {
+    id: 'cableTricep',
+    name: 'Rope Tricep Pushdown',
+    station: 'Cable tower · rope attachment',
+    defaultSets: 2,
+    defaultReps: '10 reps',
+    restSeconds: 45,
+    steps: [
+      'Tuck elbows snugly close to your sides.',
+      'Push rope ends down until arms straighten comfortably.',
+      'Return hands up to chest height slowly.',
+    ],
+    mistake: 'Letting elbows drift forward away from your ribs.',
+    easier: {
+      name: 'Wall Tricep Press (No Equipment)',
+      reps: '8 easy reps',
+      tip: 'Place forearms on a clear wall and press softly back to straight arms.',
+    },
+  },
+  plankHold: {
+    id: 'plankHold',
+    name: 'Knee / Full Plank Hold',
+    station: 'Quiet stretching mat',
+    defaultSets: 2,
+    defaultReps: '20 sec hold',
+    restSeconds: 45,
+    steps: [
+      'Line elbows directly under your shoulders on the mat.',
+      'Hold a straight line from head to knees or toes.',
+      'Breathe slowly and stop before hips sag.',
+    ],
+    mistake: 'Holding your breath or letting your hips dip down.',
+    easier: {
+      name: 'Wall Plank Hold (No Equipment)',
+      reps: '20 sec calm hold',
+      tip: 'Lean forearms straight onto a clear wall—zero mat or floor pressure needed.',
+    },
+  },
+}
+
+const PLAN_TEMPLATES = {
+  'never:unsure': [
+    { day: 1, title: 'Machine Basics Tour', focus: 'Full body · easy pins', exercises: ['inclineWalk', 'chestPressMachine', 'seatedRow'] },
+    { day: 2, title: 'Lower Body Starter', focus: 'Legs · calm pace', exercises: ['legPress', 'gluteBridge', 'deadBug'] },
+    { day: 3, title: 'Upper Push & Pull', focus: '2 simple machines', exercises: ['chestPressMachine', 'latPulldown', 'inclineWalk'] },
+    { day: 4, title: 'Corner Core & Stretch', focus: 'Low-pressure mat', exercises: ['inclineWalk', 'gluteBridge', 'plankHold'] },
+    { day: 5, title: 'Confidence Repeats', focus: 'Moves you know', exercises: ['gobletSquat', 'seatedRow', 'dumbbellCurl'] },
+    { day: 6, title: 'Arms & Easy Walk', focus: 'Light & playful', exercises: ['cableTricep', 'dumbbellCurl', 'inclineWalk'] },
+    { day: 7, title: 'Week 1 Victory Circuit', focus: 'You know the floor now', exercises: ['gobletSquat', 'chestPressMachine', 'latPulldown', 'plankHold'] },
   ],
-  'couch:boring': [
-    { title: 'Voice-note walk', note: 'Record a 1-min rant for the pod while moving.' },
-    { title: 'Sky-pic stroll', note: 'Snap the evening sky as proof.' },
-    { title: 'Podcast shuffle', note: 'Walk until one comedy clip ends.' },
-    { title: '3-song living room groove', note: 'Zero choreography, maximum vibes.' },
-    { title: 'Call-a-friend lap', note: 'Pace the room during a catch-up call.' },
-    { title: 'Sunset chai walk', note: 'Bonus points for spotting a dog.' },
-    { title: 'Pod Victory Loop', note: 'Same route as Day 1—notice it feels easier.' },
+  'never:awkward': [
+    { day: 1, title: 'Quiet Corner Setup', focus: '1 bench · zero glare', exercises: ['inclineWalk', 'gobletSquat', 'gluteBridge'] },
+    { day: 2, title: 'Mat & Core Calm', focus: 'Stretching zone', exercises: ['deadBug', 'gluteBridge', 'plankHold'] },
+    { day: 3, title: 'Light Dumbbell Flow', focus: 'Grab & stay at 1 spot', exercises: ['gobletSquat', 'shoulderPress', 'dumbbellCurl'] },
+    { day: 4, title: 'Treadmill Reset', focus: 'Headphones on', exercises: ['inclineWalk', 'plankHold', 'deadBug'] },
+    { day: 5, title: 'Seated Machine Dip', focus: 'Try 2 calm stations', exercises: ['chestPressMachine', 'seatedRow', 'inclineWalk'] },
+    { day: 6, title: 'One-Bench Full Body', focus: 'No machine hopping', exercises: ['gobletSquat', 'shoulderPress', 'dumbbellCurl'] },
+    { day: 7, title: 'Pod Victory Lap', focus: 'Own your space', exercises: ['inclineWalk', 'chestPressMachine', 'seatedRow', 'plankHold'] },
   ],
-  'couch:tiring': [
-    { title: 'Slow morning stretch', note: 'Feet flat, breathe slow, wake up gently.' },
-    { title: 'Easy flat-ground walk', note: 'Talk-test pace: you should still chat easily.' },
-    { title: 'Wall push-ups + shakeout', note: 'Light strength without soreness.' },
-    { title: 'Post-dinner 1000-step drift', note: 'Easy on energy, great for sleep.' },
-    { title: 'Seated mobility flow', note: 'Back, wrists, ankles—5 calm minutes.' },
-    { title: 'Breezy evening stroll', note: 'Stop while you still feel fresh.' },
-    { title: 'Pod Victory Loop', note: 'Finish with gas left in the tank.' },
+  'never:no-time': [
+    { day: 1, title: '18-Min Entry Trio', focus: 'Fast first win', exercises: ['chestPressMachine', 'seatedRow', 'gobletSquat'] },
+    { day: 2, title: 'Express Lower & Core', focus: '3 moves · done', exercises: ['legPress', 'gluteBridge', 'plankHold'] },
+    { day: 3, title: 'Quick Upper Reset', focus: 'No waiting lines', exercises: ['latPulldown', 'shoulderPress', 'cableTricep'] },
+    { day: 4, title: 'Fast Walk + Core', focus: 'Low setup time', exercises: ['inclineWalk', 'deadBug', 'plankHold'] },
+    { day: 5, title: 'One-Pair Dumbbell Blast', focus: 'Single station', exercises: ['gobletSquat', 'shoulderPress', 'dumbbellCurl'] },
+    { day: 6, title: 'Express Back & Chest', focus: 'Crisp 45s rests', exercises: ['chestPressMachine', 'seatedRow', 'cableTricep'] },
+    { day: 7, title: 'Week 1 Speed Loop', focus: 'Smooth & quick', exercises: ['gobletSquat', 'chestPressMachine', 'latPulldown'] },
   ],
-  'walker:no-time': [
-    { title: 'Split walk (5 + 5 min)', note: 'Morning kettle + evening wind-down.' },
-    { title: 'Brisk coffee/chai errand', note: 'Turn a chore into today’s ring.' },
-    { title: 'Post-lunch reset lap', note: 'Beat the afternoon crash fast.' },
-    { title: 'Quick core + stretch', note: 'Mat optional, done before a shower.' },
-    { title: 'Two-song power pace', note: 'Short, punchy, straight to check-in.' },
-    { title: 'Commute buffer walk', note: 'Get off one stop early.' },
-    { title: 'Pod Sprint Finale', note: 'Crisp loop to seal Week 1 at 100%.' },
+  'few-times:unsure': [
+    { day: 1, title: 'Full-Body Anchor', focus: 'Clear order, zero drift', exercises: ['gobletSquat', 'chestPressMachine', 'seatedRow', 'deadBug'] },
+    { day: 2, title: 'Lower & Glute Form', focus: 'Steady knees & hips', exercises: ['legPress', 'gluteBridge', 'inclineWalk'] },
+    { day: 3, title: 'Back & Shoulders', focus: 'Clean pull control', exercises: ['latPulldown', 'shoulderPress', 'dumbbellCurl'] },
+    { day: 4, title: 'Active Reset Day', focus: 'Easy mat + walk', exercises: ['inclineWalk', 'deadBug', 'plankHold'] },
+    { day: 5, title: 'Upper Push Focus', focus: 'Slow lowering reps', exercises: ['chestPressMachine', 'shoulderPress', 'cableTricep'] },
+    { day: 6, title: 'Balanced Pull & Legs', focus: 'No guesswork', exercises: ['gobletSquat', 'seatedRow', 'dumbbellCurl'] },
+    { day: 7, title: 'Week 1 Check-Point', focus: 'Repeat your faves', exercises: ['gobletSquat', 'chestPressMachine', 'latPulldown', 'plankHold'] },
   ],
-  'walker:boring': [
-    { title: 'Playlist discovery walk', note: 'Rate one new track in your snap.' },
-    { title: 'Photo scavenger stroll', note: 'Find something lime-green outside.' },
-    { title: 'Phone-call pace session', note: 'Chat with Priya or Aarav on speaker.' },
-    { title: 'New-lane exploration', note: 'Take one street you usually skip.' },
-    { title: 'Dance break cardio', note: 'Four high-energy tracks, zero judges.' },
-    { title: 'Golden-hour loop', note: 'Catch sunset light for the pod feed.' },
-    { title: 'Co-op Chai Walk', note: 'Sync the final check-in with your pod.' },
+  'few-times:awkward': [
+    { day: 1, title: 'Low-Traffic Push & Legs', focus: 'Simple floor spots', exercises: ['inclineWalk', 'gobletSquat', 'shoulderPress'] },
+    { day: 2, title: 'Corner Core Stability', focus: 'Zero crowds', exercises: ['gluteBridge', 'deadBug', 'plankHold'] },
+    { day: 3, title: 'Headphones Upper Pull', focus: 'Cable + dumbbells', exercises: ['seatedRow', 'dumbbellCurl', 'inclineWalk'] },
+    { day: 4, title: 'Calm Bench Session', focus: 'All at one bench', exercises: ['gobletSquat', 'shoulderPress', 'dumbbellCurl'] },
+    { day: 5, title: 'Two-Machine Test', focus: 'Confident adjustments', exercises: ['chestPressMachine', 'latPulldown', 'deadBug'] },
+    { day: 6, title: 'Easy Legs & Walk', focus: 'Smooth recovery', exercises: ['legPress', 'gluteBridge', 'inclineWalk'] },
+    { day: 7, title: 'Iron Club Finale', focus: 'Check in with pod', exercises: ['gobletSquat', 'chestPressMachine', 'seatedRow', 'plankHold'] },
   ],
-  'walker:tiring': [
-    { title: 'Cruise-pace walk', note: 'Smooth rhythm, zero breathless sprints.' },
-    { title: 'Gentle yoga flow', note: 'Stretch hips and tight hamstrings.' },
-    { title: 'Light bodyweight trio', note: 'Slow squats, wall push, easy planks.' },
-    { title: 'Recovery sunset stroll', note: 'Reset legs after a heavy study/work day.' },
-    { title: 'Breath + spine opener', note: 'Easy pace that leaves you calmer.' },
-    { title: 'Easy park loop', note: 'Consistent beat, soft recovery.' },
-    { title: 'Steady Week-1 Closer', note: 'Feel better after than before you started.' },
+  'few-times:no-time': [
+    { day: 1, title: '20-Min Full Body', focus: 'No fluff sets', exercises: ['chestPressMachine', 'seatedRow', 'gobletSquat'] },
+    { day: 2, title: 'Quick Lower Push', focus: '3 crisp stations', exercises: ['legPress', 'gluteBridge', 'deadBug'] },
+    { day: 3, title: 'Upper Express', focus: 'Push + pull + arms', exercises: ['latPulldown', 'shoulderPress', 'cableTricep'] },
+    { day: 4, title: 'Short Walk + Plank', focus: 'Keep rhythm alive', exercises: ['inclineWalk', 'plankHold', 'deadBug'] },
+    { day: 5, title: 'Dumbbell Speed Trio', focus: 'Stay at 1 rack', exercises: ['gobletSquat', 'shoulderPress', 'dumbbellCurl'] },
+    { day: 6, title: 'Fast Cable Circuit', focus: 'Back + chest + tris', exercises: ['chestPressMachine', 'seatedRow', 'cableTricep'] },
+    { day: 7, title: 'Week 1 Express Closer', focus: 'Lock 100% fast', exercises: ['gobletSquat', 'latPulldown', 'chestPressMachine'] },
+  ],
+  'consistent:unsure': [
+    { day: 1, title: 'Structured Upper A', focus: 'Balanced push & pull', exercises: ['chestPressMachine', 'latPulldown', 'shoulderPress', 'cableTricep'] },
+    { day: 2, title: 'Structured Lower A', focus: 'Controlled depth', exercises: ['gobletSquat', 'legPress', 'gluteBridge', 'deadBug'] },
+    { day: 3, title: 'Walk + Core Support', focus: 'Stay fresh', exercises: ['inclineWalk', 'plankHold', 'deadBug'] },
+    { day: 4, title: 'Upper Pull Focus', focus: 'Clean scapular squeeze', exercises: ['seatedRow', 'latPulldown', 'dumbbellCurl', 'cableTricep'] },
+    { day: 5, title: 'Lower + Stability', focus: 'Steady tempo', exercises: ['gobletSquat', 'gluteBridge', 'plankHold'] },
+    { day: 6, title: 'Full-Body Rhythm', focus: 'Smooth flow', exercises: ['chestPressMachine', 'seatedRow', 'shoulderPress', 'inclineWalk'] },
+    { day: 7, title: 'Club Anchor Session', focus: 'Set Week 2 tone', exercises: ['gobletSquat', 'chestPressMachine', 'latPulldown', 'plankHold'] },
+  ],
+  'consistent:awkward': [
+    { day: 1, title: 'Single-Bench Strength', focus: 'Stay planted, zero fuss', exercises: ['gobletSquat', 'shoulderPress', 'dumbbellCurl', 'plankHold'] },
+    { day: 2, title: 'Machine Flow (Quiet)', focus: '2 nearby pins', exercises: ['chestPressMachine', 'seatedRow', 'deadBug'] },
+    { day: 3, title: 'Lower Control Day', focus: 'Own the pace', exercises: ['legPress', 'gluteBridge', 'inclineWalk'] },
+    { day: 4, title: 'Upper Cable Trio', focus: 'Minimal setup changes', exercises: ['latPulldown', 'seatedRow', 'cableTricep'] },
+    { day: 5, title: 'Mat Core + Arms', focus: 'Quiet zone', exercises: ['deadBug', 'plankHold', 'dumbbellCurl'] },
+    { day: 6, title: 'Easy Full Reset', focus: 'Zero comparison', exercises: ['inclineWalk', 'gobletSquat', 'shoulderPress'] },
+    { day: 7, title: 'Iron Club Finale', focus: 'Close Week 1 strong', exercises: ['gobletSquat', 'chestPressMachine', 'seatedRow', 'plankHold'] },
   ],
   'consistent:no-time': [
-    { title: 'Focused 18-min circuit', note: 'Zero scrolling between sets.' },
-    { title: 'Tempo walk or light jog', note: 'Hard effort inside a tiny slot.' },
-    { title: 'Upper-body express', note: 'Push, pull, plank—done in 20.' },
-    { title: 'Stairs + mobility blast', note: 'Quick heart-rate lift, zero commute.' },
-    { title: 'Quick core + brisk lap', note: 'Keep the engine warm on busy days.' },
-    { title: 'Fast-pack weekend walk', note: 'Out the door before plans start.' },
-    { title: 'Pod Anchor Session', note: 'Set the tone for Week 2.' },
+    { day: 1, title: 'Express Push & Pull', focus: '22-min anchor', exercises: ['chestPressMachine', 'seatedRow', 'shoulderPress'] },
+    { day: 2, title: 'Express Legs & Core', focus: 'Big moves first', exercises: ['gobletSquat', 'legPress', 'plankHold'] },
+    { day: 3, title: 'Quick Arms & Walk', focus: 'Low mental load', exercises: ['dumbbellCurl', 'cableTricep', 'inclineWalk'] },
+    { day: 4, title: 'Back & Shoulders Fast', focus: 'Crisp rest timer', exercises: ['latPulldown', 'shoulderPress', 'deadBug'] },
+    { day: 5, title: 'Speed Lower Trio', focus: 'Zero wandering', exercises: ['legPress', 'gluteBridge', 'plankHold'] },
+    { day: 6, title: 'Fast Upper Flush', focus: 'Chest + back + tris', exercises: ['chestPressMachine', 'seatedRow', 'cableTricep'] },
+    { day: 7, title: 'Club Sprint Closer', focus: '20-min seal', exercises: ['gobletSquat', 'chestPressMachine', 'latPulldown'] },
   ],
-  'consistent:boring': [
-    { title: 'Interval DJ walk/jog', note: 'Push on the chorus, float on the verse.' },
-    { title: 'New-route challenge', note: 'Try a fresh loop, snap a checkpoint.' },
-    { title: 'Gym + snap check-in', note: 'Share the weirdest gym moment, not a flex.' },
-    { title: 'Friend-duel step lap', note: 'Send a playful voice note mid-set.' },
-    { title: 'Stair-climb soundtrack', note: 'Beat yesterday’s song count.' },
-    { title: 'Outdoor mat & sunlight', note: 'Take strength outside for a change.' },
-    { title: 'Pod Anchor Finale', note: 'Bring the group into Week 2 together.' },
-  ],
-  'consistent:tiring': [
-    { title: 'Controlled strength set', note: 'Stop 2 reps before burnout.' },
-    { title: 'Zone-2 easy walk/jog', note: 'Steady aerobic base, low fatigue.' },
-    { title: 'Mobility + light core', note: 'Protect joints so Week 2 feels easy.' },
-    { title: 'Balanced gym session', note: 'Moderate weights, long enough rest.' },
-    { title: 'Active recovery walk', note: 'Flush tired legs without grinding.' },
-    { title: 'Long breezy stroll', note: 'Build stamina without exhaustion.' },
-    { title: 'Smooth Peak Day', note: 'Strong, steady, zero burnout.' },
-  ],
-}
-
-const FOOD_TIPS = {
-  'no-time': 'Quick swap idea: keep roasted chana, fruit, or curd handy—no calorie counting needed.',
-  boring: 'Make one meal colorful today and snap it—your pod sees vibes, not macro numbers.',
-  tiring: 'Pair regular home food with an extra glass of water after your session. Zero extreme rules.',
-}
-
-const MERCY_OPTIONS = {
-  'no-time': [
-    { id: 'stairs-2', label: '5-min hallway or stair loop', detail: 'Fits between two reels or kettle boils' },
-    { id: 'stretch-desk', label: '5-min shoulder & back reset', detail: 'Right beside your chair or bed' },
-    { id: 'water-walk', label: '5-min pace with water glass', detail: 'Easy reset without changing clothes' },
-  ],
-  boring: [
-    { id: 'one-song', label: '5-min one-song dance/pace', detail: 'Blast one favorite track—zero rules' },
-    { id: 'sky-step', label: '5-min sky-pic balcony walk', detail: 'Step out, grab one photo for the pod' },
-    { id: 'voice-lap', label: '5-min voice-note rant lap', detail: 'Walk while updating Priya & Aarav' },
-  ],
-  tiring: [
-    { id: 'easy-stretch', label: '5-min floor or bed stretch', detail: 'Slow breathing, zero sweat required' },
-    { id: 'slow-drift', label: '5-min slow corridor drift', detail: 'Easy enough to do in slippers' },
-    { id: 'neck-roll', label: '5-min calm neck & hip flow', detail: 'Finish calmer than you started' },
-  ],
-}
-
-function rampMinutes(base, peak, dayIndex) {
-  const weights = [0, 0.25, 0.4, 0.55, 0.7, 0.85, 1]
-  return Math.round(base + (peak - base) * weights[dayIndex])
 }
 
 export function generateRuleBasedPlan(levelId, quitReasonId) {
   const level = STARTING_LEVELS.find((l) => l.id === levelId) || STARTING_LEVELS[0]
-  const reason = QUIT_REASONS.find((r) => r.id === quitReasonId) || QUIT_REASONS[1]
+  const reason = QUIT_REASONS.find((r) => r.id === quitReasonId) || QUIT_REASONS[0]
   const key = `${level.id}:${reason.id}`
-  const bank = ACTIVITY_BANK[key] || ACTIVITY_BANK['couch:boring']
+  const template = PLAN_TEMPLATES[key] || PLAN_TEMPLATES['never:unsure']
 
-  const days = bank.map((item, idx) => ({
-    day: idx + 1,
-    label: `Day ${idx + 1}`,
-    title: item.title,
-    note: item.note,
-    minutes: rampMinutes(level.baseMinutes, level.peakMinutes, idx),
-  }))
+  const days = template.map((entry) => {
+    const exercises = entry.exercises.map((exId) => {
+      const base = EXERCISE_LIBRARY[exId]
+      const sets = exId === 'inclineWalk' ? 1 : level.setsPerExercise
+      const restSeconds = reason.id === 'no-time' ? Math.max(30, base.restSeconds - 15) : base.restSeconds
+      return {
+        ...base,
+        sets,
+        reps: base.defaultReps,
+        restSeconds,
+      }
+    })
+    const totalSets = exercises.reduce((sum, ex) => sum + ex.sets, 0)
+    return {
+      day: entry.day,
+      label: `Day ${entry.day}`,
+      title: entry.title,
+      note: entry.focus,
+      exercises,
+      totalSets,
+    }
+  })
 
   return {
     id: key,
@@ -187,10 +401,11 @@ export function generateRuleBasedPlan(levelId, quitReasonId) {
     quitReasonLabel: reason.label,
     planName: `${level.tag} · ${reason.shortLabel}`,
     summary: `Built by transparent rules for "${level.label}" + "${reason.label}": ${reason.strategy.toLowerCase()}.`,
-    startMinutes: days[0].minutes,
-    endMinutes: days[6].minutes,
-    foodTip: FOOD_TIPS[reason.id],
-    mercyOptions: MERCY_OPTIONS[reason.id],
+    startSets: days[0].totalSets,
+    endSets: days[6].totalSets,
+    startExercises: days[0].exercises.length,
+    endExercises: days[6].exercises.length,
+    safetyNote: 'Use a light, comfortable weight. Never push through sharp pain—tap "Easier option" anytime. No medical claims.',
     days,
   }
 }
@@ -200,81 +415,81 @@ export const RESCUE_REASONS = [
     id: 'exhausted',
     label: 'Exhausted',
     emoji: '🫠',
-    headline: 'Brain battery at 4%.',
-    cardLine: 'Today I traded my legs for a blanket. Save our 3AM Chai Walkers ring?',
-    friendReply: 'Got you. Adding +10 extra min on my walk so the ring stays alive.',
+    headline: 'Legs turned to jelly.',
+    cardLine: 'Zero gas left for the gym floor tonight. Can you hit 1 bonus set to save our 3AM Iron Club ring?',
+    friendReply: 'Got you. Knocking out 1 bonus set right now so the ring stays at 100%.',
   },
   {
     id: 'exams',
     label: 'Exams',
     emoji: '📚',
-    headline: 'Buried in notes.',
-    cardLine: 'My syllabus just won round one. Passing the baton so our ring doesn’t drift.',
-    friendReply: 'Go ace that exam. I’ll knock out +10 extra min for the pod.',
+    headline: 'Trapped in notes.',
+    cardLine: 'Syllabus won round one today. Passing the baton for 1 bonus set so nobody drifts.',
+    friendReply: 'Go crush that exam. Covering your share with 1 bonus set!',
   },
   {
     id: 'busy',
     label: 'Busy',
     emoji: '🏃',
-    headline: 'Calendar ate the day.',
-    cardLine: 'Zero free minutes today—calling in a Clutch Save for the squad.',
-    friendReply: 'Say less. Covering your share with +10 extra min right now.',
+    headline: 'Schedule wiped me.',
+    cardLine: 'Missed my gym window completely—calling in a Clutch Save bonus set.',
+    friendReply: 'Say less. One bonus set added so 3AM Iron Club stays intact.',
   },
 ]
 
-export const HOME_FOOD_SAMPLES = [
+export const MERCY_OPTIONS = [
   {
-    id: 'dal-roti',
-    label: 'Dal + 2 Roti + Sabzi',
-    note: 'Classic home thali · no calorie math needed',
-    accent: '#A3FF12',
-    icon: '🍲',
+    id: 'treadmill-walk',
+    label: '5-min easy treadmill walk',
+    detail: '0% incline, headphones on, zero rush—just keep the habit warm.',
+    duration: '5 min',
+    kind: 'walk',
   },
   {
-    id: 'poha-chai',
-    label: 'Poha + Cutting Chai',
-    note: 'Morning fuel logged as a vibe, not a spreadsheet',
-    accent: '#FF6B35',
-    icon: '☕',
+    id: 'stretch-shoulders',
+    label: '5-min chest & shoulder stretch',
+    detail: 'Gentle doorway stretch + arm circles at home or on the mat.',
+    duration: '5 min',
+    kind: 'stretch',
   },
   {
-    id: 'rajma-chawal',
-    label: 'Rajma Chawal + Curd',
-    note: 'Comfort bowl · zero guilt, zero grams weighed',
-    accent: '#A3FF12',
-    icon: '🍛',
+    id: 'stretch-hips',
+    label: '5-min hip & hamstring stretch',
+    detail: 'Easy seated fold and knee hugs after sitting all day.',
+    duration: '5 min',
+    kind: 'stretch',
   },
 ]
 
 export const MOOD_OPTIONS = [
-  { id: 'proud', emoji: '😌', label: 'Glad I moved' },
+  { id: 'proud', emoji: '😌', label: 'Glad I went' },
   { id: 'charged', emoji: '⚡', label: 'Energized' },
-  { id: 'tired', emoji: '😴', label: 'Sleepy win' },
-  { id: 'funny', emoji: '🤣', label: 'Chaotic good' },
-  { id: 'steady', emoji: '🙂', label: 'Steady' },
+  { id: 'brave', emoji: '🫶', label: 'Felt brave' },
+  { id: 'tired', emoji: '😴', label: 'Tired win' },
+  { id: 'funny', emoji: '🤣', label: 'Zero ego' },
 ]
 
 export const REACTION_OPTIONS = [
   { id: 'fire', emoji: '🔥', label: 'Fire' },
   { id: 'clap', emoji: '👏', label: 'Clap' },
-  { id: 'chai', emoji: '☕', label: 'Chai' },
+  { id: 'iron', emoji: '🏋️', label: 'Iron' },
   { id: 'flex', emoji: '💪', label: 'Clutch' },
 ]
 
 export const WEEK_TWO_CHALLENGES = [
   {
-    id: 'sunset-trio',
-    title: '3 Sunset Terrace Walks',
-    detail: 'All 3 friends check in during golden hour, three times next week.',
+    id: 'new-machine',
+    title: 'Try 1 New Machine Together',
+    detail: 'Each friend picks one unfamiliar machine this week and ticks 2 calm sets.',
   },
   {
-    id: 'no-zero-food',
-    title: '5 Home-Food Vibe Snaps',
-    detail: 'Share regular dal-roti, poha, or mess plates with zero calorie counting.',
+    id: 'three-full-rings',
+    title: '3 Full 100% Gym Days',
+    detail: 'Lock the whole pod ring at 100% three times next week—weights never compared.',
   },
   {
     id: 'mercy-shield',
     title: 'Zero-Guilt Full Week',
-    detail: 'Keep the ring at 100% all 7 days using real wins, Mercy Saves, or a Clutch Save.',
+    detail: 'Show up all 7 days using guided sets, a 5-min Mercy walk/stretch, or a Clutch Save.',
   },
 ]

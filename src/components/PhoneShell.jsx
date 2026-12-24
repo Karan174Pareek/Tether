@@ -1,4 +1,5 @@
 import { ShieldCheck, Sparkles, Users } from 'lucide-react'
+import { POD_META } from '../data/podSeed'
 
 export function PhoneShell({ children, day, onOpenDemo, showHeaderControls = true }) {
   return (
@@ -6,22 +7,23 @@ export function PhoneShell({ children, day, onOpenDemo, showHeaderControls = tru
       <aside className="hidden md:flex md:flex-col md:max-w-sm lg:max-w-md md:shrink-0">
         <div className="inline-flex items-center gap-2 self-start rounded-full border border-[rgba(255,255,255,0.08)] bg-[#131814] px-3.5 py-1.5 text-xs font-semibold text-[#A3FF12] tracking-wide mb-6">
           <span className="h-2 w-2 rounded-full bg-[#A3FF12]" />
-          TETHER · CO-OP POD PROTOTYPE
+          TETHER · CO-OP GYM PROTOTYPE
         </div>
         <h1 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-[#F4F6F4] leading-[1.08]">
-          Nobody drifts alone.
+          {POD_META.tagline}
         </h1>
         <p className="mt-4 text-base text-[#9CA3AF] leading-relaxed">
-          A zero-guilt fitness app for a pod of 3 friends starting from scratch. Shared effort percentages instead of
-          calories, rescue tokens instead of broken streaks, and a 5-minute Mercy Mode when life gets loud.
+          Built for gym beginners who feel nervous on the floor. Guided 3–4 exercise sessions with clear steps, common
+          mistake checks, rest timers, and an easier option—shared in a private pod of 3 friends where nobody compares
+          weights or calories.
         </p>
 
         <div className="mt-8 space-y-3">
           <div className="flex items-start gap-3 rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#131814]/85 p-3.5">
             <Users className="h-4 w-4 text-[#A3FF12] mt-0.5 shrink-0" />
             <div>
-              <p className="text-xs font-semibold text-[#F4F6F4]">Pod: 3AM Chai Walkers</p>
-              <p className="text-xs text-[#9CA3AF] mt-0.5">Karan (you), plus simulated friends Priya & Aarav.</p>
+              <p className="text-xs font-semibold text-[#F4F6F4]">Pod: {POD_META.name}</p>
+              <p className="text-xs text-[#9CA3AF] mt-0.5">Karan (you), plus simulated gym buddies Priya & Aarav.</p>
             </div>
           </div>
           <div className="flex items-start gap-3 rounded-2xl border border-[rgba(255,255,255,0.08)] bg-[#131814]/85 p-3.5">
@@ -29,7 +31,7 @@ export function PhoneShell({ children, day, onOpenDemo, showHeaderControls = tru
             <div>
               <p className="text-xs font-semibold text-[#F4F6F4]">Transparent MVP</p>
               <p className="text-xs text-[#9CA3AF] mt-0.5">
-                Plans are rule-based (not AI-generated). Data lives locally in your browser with no API keys.
+                Plans are rule-based (not AI-generated). Old saved data migrates safely in localStorage with no API keys.
               </p>
             </div>
           </div>

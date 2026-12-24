@@ -1,7 +1,7 @@
 {
-  "name": "Tether — Nobody drifts alone.",
+  "name": "Tether — Never walk into the gym alone.",
   "short_name": "Tether",
-  "description": "Zero-guilt co-op fitness for a pod of 3 friends.",
+  "description": "Guided co-op gym app for a pod of 3 beginners.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

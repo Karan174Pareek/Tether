@@ -1,25 +1,24 @@
-# Video Notes — Tether (2–3 min, bullet points only)
+# Video Notes — Tether / 3AM Iron Club (2–3 min, bullets only)
 
 - **Hook (0:00–0:20):**
-  - Open with the tagline: *"Nobody drifts alone."*
-  - State the core problem: beginners quit because day 1 is confusing, calorie math breaks on home food, and one missed day kills streaks.
-  - Mention what makes a 3-person pod beat a WhatsApp group chat.
+  - Tagline: *"Never walk into the gym alone."*
+  - Problem: gym beginners feel watched, don't know what to do on machines, hate weight/calorie comparisons, and quit after one missed day.
 
-- **AI Process & Debate (0:20–0:45):**
-  - Quick glance at `docs/ai-process.md`: 4 agents (Researcher, Product Lead, Marketer, Critic).
-  - Show 2 rejected alternatives (PocketCoach rejected for losing co-op moat; full Fitness Bingo rejected to keep scope crisp).
-  - Highlight 2 honest decisions from the Critic's pushback: softened Day-2 blur + honest *Mercy Save* badge + token cap guardrail.
+- **Pivot & Code Audit (0:20–0:45):**
+  - Show we **updated the existing Tether app** rather than rebuilding—kept the UI UX Pro Max tokens, ring, bottom sheets, PWA, and added safe `v1 → v2` `localStorage` migration.
+  - Mention the short 4-agent debate for the gym pivot and what was kept/rejected (see `docs/ai-process.md`).
 
-- **Live App Walkthrough — Desktop frame + Mobile view (0:45–2:15):**
-  - **Onboarding:** Pick starting level + quit reason → show the rule-based 7-day plan change live (note: explicitly rule-based, not AI-generated).
-  - **Invite:** `3AM Chai Walkers` (`CHAI-3AM`), copyable link, toggle simulated friend join.
-  - **Pod Home (67%):** Show Priya (`100%`, 12 min walk) and Aarav (`100%`, 30 min gym), tap one-tap reactions, explain `%` effort vs calories.
-  - **Check-in:** Simulated 3-sec snap, mood emoji, simulated voice note, optional home-food vibe card (no calorie math) → ring hits **100%** with confetti.
-  - **Demo Panel → Jump to Day 2:** Show blurred friend snaps unlocking on check-in (or Mercy Save).
-  - **Pass the Baton:** Pick reason + friend, preview rescue card, send → token drops `2 → 1`, `+10 min` cover, **Clutch Saver** badge.
-  - **Demo Panel → Simulate missed day:** Show **Mercy Mode** (`5 min`, zero guilt, honest badge).
-  - **Demo Panel → Jump to Day 7:** Show **Recap** story card (`days hit`, `clutch saves`, `top saver`, `5 min → 12 min`), Week 2 co-op challenge, and click **Share to Story** (real `1080×1920` PNG export).
+- **Live Walkthrough (0:45–2:15):**
+  - **Onboarding:** *"How familiar is the gym?"* + *"What usually makes you quit?"* → show 7-day rule-based gym plan changing live (explicitly not AI-generated).
+  - **Invite your pod:** `3AM Iron Club` (`IRON-3AM`), copyable link, toggle simulated friend join.
+  - **Pod Home (`67%`):** Priya & Aarav at `100%` of their *own* plans (no weights/calories compared), tap one-tap reactions (`🔥 👏 🏋️ 💪`).
+  - **Guided Workout Check-In:** Expand exercise → show simple steps, **common mistake** callout, sets × reps, **Easier option** toggle, tick sets → working **rest timer** countdown → mood emoji + optional simulated/uploaded gym snap → ring hits **100%** with confetti.
+  - **Pass the Baton:** Pick reason + friend, preview rescue card, send → 1 token spent, friend covers **1 bonus set**, gets **Clutch Saver**.
+  - **Demo Panel:**
+    - **Jump to Day 2:** Blurred friend snaps unlock on check-in (or Mercy Save).
+    - **Simulate missed day:** **Mercy Mode** (`5-min stretch or easy treadmill walk`, zero guilt).
+    - **Jump to Day 7:** **Recap** (`Days Hit`, `Clutch Saves`, `Top Saver`, `sets` progress), Week 2 co-op gym challenge, and **Share to Story** (`1080×1920` PNG export).
 
-- **Honesty & Close (2:15–2:40):**
-  - Call out clearly: simulated friends, `localStorage` persistence, rule-based plan, no API keys, PWA ready for Vercel.
-  - One sentence on next step: validate with 5 real 3-person friend pods before adding backend sync.
+- **Honesty & Wrap (2:15–2:40):**
+  - Explicitly note: simulated friends, simulated snap capture, rule-based plan, `localStorage` only, no API keys, PWA ready for Vercel.
+  - Next step: test with 5 real 3-person beginner gym pods before building a backend.
