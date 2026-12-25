@@ -68,6 +68,12 @@ export const EXERCISE_LIBRARY = {
       reps: '8 slow reps',
       tip: 'Find any open floor spot—arms out front, sit down partway, stand up slow.',
     },
+    busySwap: {
+      name: 'Reverse Lunge Hold',
+      equipment: 'No dumbbell · open floor',
+      reps: '6 reps per leg',
+      tip: 'Step one foot back softly, drop knee partway, push back tall.',
+    },
   },
   chestPressMachine: {
     id: 'chestPressMachine',
@@ -86,6 +92,12 @@ export const EXERCISE_LIBRARY = {
       name: 'Wall Push-Ups (No Equipment)',
       reps: '8–10 slow reps',
       tip: 'Hands flat on any clear wall, lower chest gently toward it, then push away.',
+    },
+    busySwap: {
+      name: 'Floor Dumbbell Chest Press',
+      equipment: 'Mat + light dumbbells (no machine)',
+      reps: '10 slow reps',
+      tip: 'Lie on a mat with elbows touching gently, then press straight up.',
     },
   },
   latPulldown: {
@@ -106,6 +118,12 @@ export const EXERCISE_LIBRARY = {
       reps: '10 slow squeezes',
       tip: 'Lie face down on a mat, lift chest slightly, and pull elbows toward ribs.',
     },
+    busySwap: {
+      name: 'Standing Bent-Over Dumbbell Row',
+      equipment: 'Light dumbbells (no cable)',
+      reps: '10 controlled reps',
+      tip: 'Hinge hips slightly, pull light weights toward your waist, lower slow.',
+    },
   },
   seatedRow: {
     id: 'seatedRow',
@@ -124,6 +142,12 @@ export const EXERCISE_LIBRARY = {
       name: 'Standing T-Squeeze (No Equipment)',
       reps: '12 gentle reps',
       tip: 'Open arms wide in a quiet corner and squeeze shoulder blades together for 2s.',
+    },
+    busySwap: {
+      name: 'Single-Arm Dumbbell Row',
+      equipment: '1 light dumbbell (no cable)',
+      reps: '8 reps per side',
+      tip: 'Stagger feet, brace free hand on knee, pull weight toward your hip.',
     },
   },
   legPress: {
@@ -144,6 +168,12 @@ export const EXERCISE_LIBRARY = {
       reps: '20–30 sec hold',
       tip: 'Slide back flat against any quiet wall and hold knees partway bent.',
     },
+    busySwap: {
+      name: 'Step-Back Split Squat',
+      equipment: 'Bodyweight (no leg machine)',
+      reps: '8 reps per leg',
+      tip: 'Long stance, drop back knee gently toward the floor, stand smoothly.',
+    },
   },
   gluteBridge: {
     id: 'gluteBridge',
@@ -162,6 +192,12 @@ export const EXERCISE_LIBRARY = {
       name: 'Half-Range Heel Press (Mat Only)',
       reps: '8 calm reps',
       tip: 'Lift hips just a couple inches off the mat and stay steady.',
+    },
+    busySwap: {
+      name: 'Standing Good Morning',
+      equipment: 'Standing · no mat needed',
+      reps: '10 slow hinges',
+      tip: 'Hands behind ears, push hips straight back with soft knees, stand tall.',
     },
   },
   shoulderPress: {
@@ -182,6 +218,12 @@ export const EXERCISE_LIBRARY = {
       reps: '8 slow slides',
       tip: 'Back against a clear wall, glide arms up into a Y and back down slowly.',
     },
+    busySwap: {
+      name: 'Standing Lateral Raise',
+      equipment: 'Light dumbbells (no bench)',
+      reps: '10 gentle reps',
+      tip: 'Lift arms out to shoulder height slowly, pause, lower calm.',
+    },
   },
   deadBug: {
     id: 'deadBug',
@@ -200,6 +242,12 @@ export const EXERCISE_LIBRARY = {
       name: 'Alternating Heel Taps (Mat Only)',
       reps: '6 slow taps/side',
       tip: 'Keep hands resting flat and tap one heel down at a time.',
+    },
+    busySwap: {
+      name: 'Standing Cross-Body Knee Lift',
+      equipment: 'Standing · no mat needed',
+      reps: '8 slow lifts/side',
+      tip: 'Lift knee toward opposite elbow smoothly while standing tall.',
     },
   },
   inclineWalk: {
@@ -220,6 +268,12 @@ export const EXERCISE_LIBRARY = {
       reps: '5 easy minutes',
       tip: 'Skip the line—march lightly in place or walk a quiet corridor loop.',
     },
+    busySwap: {
+      name: 'Stationary Bike Easy Spin',
+      equipment: 'Upright bike (no treadmill)',
+      reps: '6 easy minutes',
+      tip: 'Light resistance, relaxed cadence—aim for an easy talk-test pace.',
+    },
   },
   dumbbellCurl: {
     id: 'dumbbellCurl',
@@ -238,6 +292,12 @@ export const EXERCISE_LIBRARY = {
       name: 'Standing Wall Palm Press (No Weights)',
       reps: '6 × 5 sec hold',
       tip: 'Press palms gently upward against a door frame or underside of a railing.',
+    },
+    busySwap: {
+      name: 'Resistance Band Bicep Curl',
+      equipment: 'Loop band (no dumbbells/bench)',
+      reps: '12 smooth reps',
+      tip: 'Stand on the band, tuck elbows tight, curl smoothly to chest height.',
     },
   },
   cableTricep: {
@@ -258,6 +318,12 @@ export const EXERCISE_LIBRARY = {
       reps: '8 easy reps',
       tip: 'Place forearms on a clear wall and press softly back to straight arms.',
     },
+    busySwap: {
+      name: 'Overhead Dumbbell Extension',
+      equipment: '1 light dumbbell (no cable)',
+      reps: '10 slow reps',
+      tip: 'Hold one light weight overhead, bend elbows behind head, straighten gently.',
+    },
   },
   plankHold: {
     id: 'plankHold',
@@ -276,6 +342,12 @@ export const EXERCISE_LIBRARY = {
       name: 'Wall Plank Hold (No Equipment)',
       reps: '20 sec calm hold',
       tip: 'Lean forearms straight onto a clear wall—zero mat or floor pressure needed.',
+    },
+    busySwap: {
+      name: 'Standing Suitcase March',
+      equipment: '1 light dumbbell (no mat)',
+      reps: '20 sec per side',
+      tip: 'Hold one light weight at your side and march slowly without leaning.',
     },
   },
 }
@@ -474,6 +546,13 @@ export const REACTION_OPTIONS = [
   { id: 'clap', emoji: '👏', label: 'Clap' },
   { id: 'iron', emoji: '🏋️', label: 'Iron' },
   { id: 'flex', emoji: '💪', label: 'Clutch' },
+]
+
+export const NUDGE_PRESETS = [
+  { id: 'got_this', emoji: '💪', text: 'You got this — even 5 min counts.' },
+  { id: 'waiting', emoji: '🟢', text: 'Ring is waiting on you, zero rush.' },
+  { id: 'proud', emoji: '🙌', text: 'Proud of you for showing up today.' },
+  { id: 'easy_day', emoji: '🫶', text: 'Take the Easier Option if tired today.' },
 ]
 
 export const WEEK_TWO_CHALLENGES = [

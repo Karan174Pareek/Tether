@@ -16,12 +16,21 @@ import {
 import { MOOD_OPTIONS } from '../data/plans'
 import { BottomSheet } from './BottomSheet'
 
-export function CheckInSheet({ open, onClose, dayPlan, onSubmit, demoTickAllSignal = 0, realMode = false }) {
+export function CheckInSheet({
+  open,
+  onClose,
+  dayPlan,
+  onSubmit,
+  demoTickAllSignal = 0,
+  realMode = false,
+  onAskCoach,
+}) {
   const exercises = dayPlan.exercises || []
   const [phase, setPhase] = useState('workout') // 'workout' | 'finish'
   const [expandedId, setExpandedId] = useState(exercises[0]?.id || null)
   const [completedSets, setCompletedSets] = useState({})
   const [easierMap, setEasierMap] = useState({})
+  const [busySwapMap, setBusySwapMap] = useState({})
 
   // Rest timer state
   const [restSecondsLeft, setRestSecondsLeft] = useState(0)
@@ -120,6 +129,21 @@ export function CheckInSheet({ open, onClose, dayPlan, onSubmit, demoTickAllSign
       ...prev,
       [exerciseId]: !prev[exerciseId],
     }))
+    setBusySwapMap((prev) => ({
+      ...prev,
+      [exerciseId]: false,
+    }))
+  }
+
+  const toggleBusySwap = (exerciseId) => {
+    setBusySwapMap((prev) => ({
+      ...prev,
+      [exerciseId]: !prev[exerciseId],
+    }))
+    setEasierMap((prev) => ({
+      ...prev,
+      [exerciseId]: false,
+    }))
   }
 
   const startSimulatedSnap = () => {
@@ -157,6 +181,7 @@ export function CheckInSheet({ open, onClose, dayPlan, onSubmit, demoTickAllSign
     setPhase('workout')
     setCompletedSets({})
     setEasierMap({})
+    setBusySwapMap({})
     setRestRunning(false)
     setRestSecondsLeft(0)
     setSnapPhase('idle')
@@ -167,6 +192,18 @@ export function CheckInSheet({ open, onClose, dayPlan, onSubmit, demoTickAllSign
   }
 
   const handleSubmit = () => {
+    const exercisesDone = exercises.map((ex) => {
+      const doneForEx = (completedSets[ex.id] || []).filter(Boolean).length
+      const usingBusy = Boolean(busySwapMap[ex.id]) && ex.busySwap
+      const usingEasier = Boolean(easierMap[ex.id]) && ex.easier
+      return {
+        originalId: ex.id,
+        name: usingBusy ? ex.busySwap.name : usingEasier ? ex.easier.name : ex.name,
+        variant: usingBusy ? 'busy-swap' : usingEasier ? 'easier' : 'standard',
+        setsDone: doneForEx,
+      }
+    }).filter((item) => item.setsDone > 0)
+
     onSubmit({
       mood,
       snapCreated: snapPhase === 'done' || Boolean(snapPhotoUrl),
@@ -176,6 +213,7 @@ export function CheckInSheet({ open, onClose, dayPlan, onSubmit, demoTickAllSign
       setsTotal: totalSets,
       exercisesCount: exercises.length,
       easierUsed: easierUsedCount,
+      exercisesDone,
     })
     resetLocal()
     onClose()
@@ -279,9 +317,13 @@ export function CheckInSheet({ open, onClose, dayPlan, onSubmit, demoTickAllSign
               {exercises.map((ex, exIdx) => {
                 const isOpen = expandedId === ex.id
                 const usingEasier = Boolean(easierMap[ex.id])
+                const usingBusy = Boolean(busySwapMap[ex.id]) && Boolean(ex.busySwap)
                 const setList = completedSets[ex.id] || Array(ex.sets).fill(false)
                 const doneCount = setList.filter(Boolean).length
                 const allDone = doneCount === ex.sets
+                const activeTitle = usingBusy ? ex.busySwap.name : usingEasier ? ex.easier.name : ex.name
+                const activeReps = usingBusy ? ex.busySwap.reps : usingEasier ? ex.easier.reps : ex.reps
+                const activeStation = usingBusy ? ex.busySwap.equipment : ex.station
 
                 return (
                   <article
@@ -307,12 +349,10 @@ export function CheckInSheet({ open, onClose, dayPlan, onSubmit, demoTickAllSign
                           >
                             {allDone ? <Check className="h-3 w-3 stroke-[3]" /> : exIdx + 1}
                           </span>
-                          <p className="text-sm font-bold text-[#F4F6F4] truncate">
-                            {usingEasier ? ex.easier.name : ex.name}
-                          </p>
+                          <p className="text-sm font-bold text-[#F4F6F4] truncate">{activeTitle}</p>
                         </div>
                         <p className="text-[11px] text-[#9CA3AF] mt-1 pl-7">
-                          {ex.sets} × {usingEasier ? ex.easier.reps : ex.reps} · {ex.station}
+                          {ex.sets} × {activeReps} · {activeStation}
                         </p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
@@ -337,25 +377,54 @@ export function CheckInSheet({ open, onClose, dayPlan, onSubmit, demoTickAllSign
                           className="overflow-hidden"
                         >
                           <div className="px-3.5 pb-3.5 pt-1 border-t border-[rgba(255,255,255,0.06)] space-y-3">
-                            <div className="flex items-center justify-between gap-2 pt-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                               <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#9CA3AF]">
-                                {usingEasier ? 'Easier swap active' : 'Simple steps'}
+                                {usingBusy ? 'Different equipment swap' : usingEasier ? 'Easier swap active' : 'Simple steps'}
                               </span>
-                              <button
-                                type="button"
-                                onClick={() => toggleEasier(ex.id)}
-                                className="rounded-full px-2.5 py-1 text-[10px] font-bold border transition-colors cursor-pointer"
-                                style={{
-                                  backgroundColor: usingEasier ? 'rgba(255,107,53,0.16)' : '#181F1A',
-                                  borderColor: usingEasier ? '#FF6B35' : 'rgba(255,255,255,0.12)',
-                                  color: usingEasier ? '#FF6B35' : '#F4F6F4',
-                                }}
-                              >
-                                {usingEasier ? 'Back to standard' : 'Easier option'}
-                              </button>
+                              <div className="flex items-center gap-1.5">
+                                {ex.busySwap && (
+                                  <button
+                                    type="button"
+                                    onClick={() => toggleBusySwap(ex.id)}
+                                    className="rounded-full px-2.5 py-1 text-[10px] font-bold border transition-colors cursor-pointer"
+                                    style={{
+                                      backgroundColor: usingBusy ? 'rgba(163,255,18,0.16)' : '#181F1A',
+                                      borderColor: usingBusy ? '#A3FF12' : 'rgba(255,255,255,0.12)',
+                                      color: usingBusy ? '#A3FF12' : '#F4F6F4',
+                                    }}
+                                  >
+                                    {usingBusy ? 'Reset move' : 'Machine busy?'}
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => toggleEasier(ex.id)}
+                                  className="rounded-full px-2.5 py-1 text-[10px] font-bold border transition-colors cursor-pointer"
+                                  style={{
+                                    backgroundColor: usingEasier ? 'rgba(255,107,53,0.16)' : '#181F1A',
+                                    borderColor: usingEasier ? '#FF6B35' : 'rgba(255,255,255,0.12)',
+                                    color: usingEasier ? '#FF6B35' : '#F4F6F4',
+                                  }}
+                                >
+                                  {usingEasier ? 'Standard' : 'Easier option'}
+                                </button>
+                                {onAskCoach && (
+                                  <button
+                                    type="button"
+                                    onClick={() => onAskCoach(activeTitle)}
+                                    className="rounded-full px-2.5 py-1 text-[10px] font-bold border border-[rgba(163,255,18,0.3)] bg-[rgba(163,255,18,0.08)] text-[#A3FF12] cursor-pointer"
+                                  >
+                                    Ask AI
+                                  </button>
+                                )}
+                              </div>
                             </div>
 
-                            {usingEasier ? (
+                            {usingBusy ? (
+                              <p className="text-xs text-[#F4F6F4] leading-relaxed rounded-xl bg-[#131814] border border-[rgba(163,255,18,0.32)] p-2.5">
+                                <strong className="text-[#A3FF12]">{ex.busySwap.equipment}:</strong> {ex.busySwap.tip}
+                              </p>
+                            ) : usingEasier ? (
                               <p className="text-xs text-[#F4F6F4] leading-relaxed rounded-xl bg-[#131814] border border-[rgba(255,107,53,0.28)] p-2.5">
                                 {ex.easier.tip}
                               </p>

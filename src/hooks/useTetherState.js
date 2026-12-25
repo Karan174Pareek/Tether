@@ -375,6 +375,7 @@ export function useTetherState() {
     setsTotal,
     exercisesCount,
     easierUsed,
+    exercisesDone,
   }) => {
     setState((prev) => ({
       ...prev,
@@ -390,6 +391,7 @@ export function useTetherState() {
           setsTotal,
           exercisesCount,
           easierUsed,
+          exercisesDone: Array.isArray(exercisesDone) ? exercisesDone : [],
           timestamp: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }),
         },
         mercyChoice: null,
