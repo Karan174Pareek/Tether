@@ -7,6 +7,8 @@ import { PhoneShell } from './PhoneShell'
 import { OnboardingView } from './OnboardingView'
 import { PodSetupView } from './PodSetupView'
 import { RealPodHomeView } from './RealPodHomeView'
+import { ProgressView } from './ProgressView'
+import { computeMyProgress } from '../utils/progressStats'
 import { RealPassBatonSheet } from './RealPassBatonSheet'
 import { RealInviteSheet } from './RealInviteSheet'
 import { ProfileSheet } from './ProfileSheet'
@@ -60,6 +62,12 @@ export function RealApp({ user, onSignOut, onChangePassword }) {
   }
 
   const otherFriends = data.members.filter((m) => m.user_id !== user.id)
+  const myProgress = computeMyProgress({
+    checkIns: data.checkIns,
+    userId: user.id,
+    weekStartDate: data.pod?.week_start_date || data.todayIso,
+    todayIso: data.todayIso,
+  })
 
   const recapState = {
     day: data.currentDay,
@@ -188,6 +196,16 @@ export function RealApp({ user, onSignOut, onChangePassword }) {
                 }
                 onGoToMercy={() => setActiveTab('mercy')}
                 onEditPlan={() => setEditingPlan(true)}
+              />
+            )}
+
+            {activeTab === 'progress' && (
+              <ProgressView
+                progress={myProgress}
+                onStartWorkout={() => {
+                  setActiveTab('pod')
+                  setCheckInOpen(true)
+                }}
               />
             )}
 

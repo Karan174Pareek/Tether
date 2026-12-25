@@ -7,6 +7,8 @@ import { PhoneShell } from './PhoneShell'
 import { OnboardingView } from './OnboardingView'
 import { InviteView } from './InviteView'
 import { PodHomeView } from './PodHomeView'
+import { ProgressView } from './ProgressView'
+import { computeMyProgress } from '../utils/progressStats'
 import { MercyView } from './MercyView'
 import { RecapView } from './RecapView'
 import { BottomNav } from './BottomNav'
@@ -53,6 +55,40 @@ export function DemoApp({ onExitDemo }) {
     setDemoTickAllSignal((n) => n + 1)
     setCheckInOpen(true)
   }
+
+  const demoCheckIns = []
+  if (state.karan.checkIn) {
+    demoCheckIns.push({
+      id: `demo-day-${state.day}`,
+      user_id: 'karan',
+      pod_date: `Day ${state.day}`,
+      kind: 'workout',
+      sets_done: state.karan.checkIn.setsDone || 0,
+      sets_total: state.karan.checkIn.setsTotal || 0,
+      exercises_done: state.karan.checkIn.exercisesDone || [],
+    })
+  } else if (state.karan.status === 'mercy') {
+    demoCheckIns.push({
+      id: `demo-mercy-${state.day}`,
+      user_id: 'karan',
+      pod_date: `Day ${state.day}`,
+      kind: 'mercy',
+      mercy_label: state.karan.mercyChoice?.label || '5 min reset',
+    })
+  } else if (state.karan.status === 'rescued') {
+    demoCheckIns.push({
+      id: `demo-rescued-${state.day}`,
+      user_id: 'karan',
+      pod_date: `Day ${state.day}`,
+      kind: 'rescued',
+    })
+  }
+  const demoProgress = computeMyProgress({
+    checkIns: demoCheckIns.map((ci) => ({ ...ci, pod_date: new Date().toISOString().slice(0, 10) })),
+    userId: 'karan',
+    weekStartDate: new Date().toISOString().slice(0, 10),
+    todayIso: new Date().toISOString().slice(0, 10),
+  })
 
   return (
     <PhoneShell
@@ -143,6 +179,16 @@ export function DemoApp({ onExitDemo }) {
                   onToggleReaction={toggleReaction}
                   onGoToMercy={() => setActiveTab('mercy')}
                   onOpenOnboarding={openOnboardingEdit}
+                />
+              )}
+              {state.activeTab === 'progress' && (
+                <ProgressView
+                  isDemo
+                  progress={demoProgress}
+                  onStartWorkout={() => {
+                    setActiveTab('pod')
+                    setCheckInOpen(true)
+                  }}
                 />
               )}
               {state.activeTab === 'mercy' && (

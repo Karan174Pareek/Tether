@@ -1,8 +1,9 @@
 import { motion } from 'motion/react'
-import { HeartHandshake, Sparkles, Users } from 'lucide-react'
+import { HeartHandshake, Sparkles, TrendingUp, Users } from 'lucide-react'
 
 const TABS = [
   { id: 'pod', label: 'Pod', Icon: Users },
+  { id: 'progress', label: 'Progress', Icon: TrendingUp },
   { id: 'mercy', label: 'Mercy', Icon: HeartHandshake },
   { id: 'recap', label: 'Recap', Icon: Sparkles },
 ]
@@ -11,9 +12,9 @@ export function BottomNav({ activeTab, onChange, mercyAlert, recapUnlocked }) {
   return (
     <nav
       aria-label="Primary navigation"
-      className="shrink-0 border-t border-[rgba(255,255,255,0.08)] bg-[#0A0D0B]/95 backdrop-blur-md px-4 pt-2 pb-3"
+      className="shrink-0 border-t border-[rgba(255,255,255,0.08)] bg-[#0A0D0B]/95 backdrop-blur-md px-3 pt-2 pb-3"
     >
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-4 gap-1.5">
         {TABS.map(({ id, label, Icon }) => {
           const active = activeTab === id
           const showDot = (id === 'mercy' && mercyAlert) || (id === 'recap' && recapUnlocked)
@@ -48,7 +49,7 @@ export function BottomNav({ activeTab, onChange, mercyAlert, recapUnlocked }) {
                 )}
               </span>
               <span
-                className="relative z-10 text-[11px] font-semibold transition-colors"
+                className="relative z-10 text-[10px] font-semibold transition-colors"
                 style={{ color: active ? '#F4F6F4' : '#9CA3AF' }}
               >
                 {label}
