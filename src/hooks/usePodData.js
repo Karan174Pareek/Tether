@@ -33,6 +33,33 @@ function getIsoWeekKey(dateIso) {
   return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`
 }
 
+// Fetch pod members and hydrate profiles in a second query because
+// pod_members.user_id references auth.users(id), not public.profiles(id).
+async function fetchPodMembersWithProfiles(podId) {
+  const { data: rows, error: rowsErr } = await supabase
+    .from('pod_members')
+    .select('user_id, role, joined_at')
+    .eq('pod_id', podId)
+    .order('joined_at', { ascending: true })
+  if (rowsErr) return { data: null, error: rowsErr }
+  const memberRows = rows || []
+  if (memberRows.length === 0) return { data: [], error: null }
+  const userIds = memberRows.map((r) => r.user_id)
+  const { data: profs, error: profsErr } = await supabase
+    .from('profiles')
+    .select('id, display_name, gym_level, quit_reason')
+    .in('id', userIds)
+  if (profsErr) return { data: null, error: profsErr }
+  const profileMap = new Map((profs || []).map((p) => [p.id, p]))
+  return {
+    data: memberRows.map((r) => ({
+      ...r,
+      profiles: profileMap.get(r.user_id) || null,
+    })),
+    error: null,
+  }
+}
+
 export function usePodData(user) {
   const [profile, setProfile] = useState(null)
   const [pod, setPod] = useState(null)
@@ -112,11 +139,8 @@ export function usePodData(user) {
           if (joinedPod?.id) {
             showToast(`Joined ${joinedPod.name}!`)
             // Re-run fetch to hydrate members and check-ins cleanly.
-            const { data: memRows } = await supabase
-              .from('pod_members')
-              .select('user_id, role, joined_at, profiles(id, display_name, gym_level, quit_reason)')
-              .eq('pod_id', joinedPod.id)
-              .order('joined_at', { ascending: true })
+            const { data: memRows, error: memRowsErr } = await fetchPodMembersWithProfiles(joinedPod.id)
+            if (memRowsErr) throw memRowsErr
             setPod(joinedPod)
             setMembers(memRows || [])
             setCheckIns([])
@@ -139,11 +163,7 @@ export function usePodData(user) {
       const podId = myMembership.pod_id
       const [podRes, memRes, ciRes, brRes, rxRes, ndRes] = await Promise.all([
         supabase.from('pods').select('*').eq('id', podId).single(),
-        supabase
-          .from('pod_members')
-          .select('user_id, role, joined_at, profiles(id, display_name, gym_level, quit_reason)')
-          .eq('pod_id', podId)
-          .order('joined_at', { ascending: true }),
+        fetchPodMembersWithProfiles(podId),
         supabase.from('check_ins').select('*').eq('pod_id', podId).order('completed_at', { ascending: false }),
         supabase.from('baton_requests').select('*').eq('pod_id', podId).order('created_at', { ascending: false }),
         supabase.from('reactions').select('*').eq('pod_id', podId),

@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:04,658
+Hi! I'm Karan Pareek, and I'm a final-year BCA student.
+
+2
+00:00:04,658 --> 00:00:12,576
+I built Tether to solve a problem almost every beginner hits on day one at the gym.
+
+3
+00:00:13,433 --> 00:00:16,489
+Starting at the gym can feel intimidating.
+
+4
+00:00:16,489 --> 00:00:23,473
+You walk in, stare at unfamiliar machines, and worry everyone is watching you lift light weights.
+
+5
+00:00:23,473 --> 00:00:29,585
+And the moment you miss one day, rigid streaks fall apart and you quit.
+
+6
+00:00:30,467 --> 00:00:38,362
+That's why I created Tether — a zero-guilt gym app for a private pod of three friends.
+
+7
+00:00:38,362 --> 00:00:41,613
+Each person follows their own beginner plan.
+
+8
+00:00:41,613 --> 00:00:47,651
+The shared glowing ring measures effort percentage — never weights, and never calories.
+
+9
+00:00:48,533 --> 00:00:52,479
+Getting started takes under a minute.
+
+10
+00:00:52,479 --> 00:01:01,030
+Sign up, answer two quick questions, and get a rule-based seven-day gym plan.
+
+11
+00:01:01,030 --> 00:01:09,581
+Create a pod capped at three members and share a real invite link.
+
+12
+00:01:10,433 --> 00:01:20,571
+Inside every workout: three short one-line steps, one common mistake, set ticks, and a rest timer.
+
+13
+00:01:20,571 --> 00:01:28,174
+Too tough today? Tap Easier Option for a floor or wall swap.
+
+14
+00:01:28,174 --> 00:01:35,777
+Machine busy? Swap to different equipment and save what you actually did.
+
+15
+00:01:36,633 --> 00:01:43,365
+When a friend checks in, the ring updates live without a refresh.
+
+16
+00:01:43,365 --> 00:01:48,975
+Send preset cheers limited to once per friend per day.
+
+17
+00:01:48,975 --> 00:01:59,073
+Pass the Baton: token spent only on accept, ring moves after one bonus set — earning Clutch Saver.
+
+18
+00:01:59,933 --> 00:02:09,254
+Missed a day? Mercy Mode drops tomorrow to a five-minute stretch or easy walk — zero guilt.
+
+19
+00:02:09,254 --> 00:02:16,382
+My Progress tracks real sessions, sets, and Week One vs your current week.
+
+20
+00:02:16,382 --> 00:02:21,317
+Recap celebrates days hit, clutch saves, and personal progress.
+
+21
+00:02:22,200 --> 00:02:30,860
+AI Coach runs through a secure serverless endpoint on the Gemini free tier.
+
+22
+00:02:30,860 --> 00:02:39,520
+Verified login, ten questions a day, sends only your question and exercise name.
+
+23
+00:02:39,520 --> 00:02:49,512
+Every reply is labelled AI-generated — pain or injury redirects to a trainer or doctor.
+
+24
+00:02:50,367 --> 00:02:58,729
+No weight tracking, PR charts, or muscle diagrams — just showing up together.
+
+25
+00:02:58,729 --> 00:03:03,231
+Tether. Never walk into the gym alone.
