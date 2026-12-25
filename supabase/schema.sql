@@ -832,6 +832,25 @@ begin
   end if;
 end $$;
 
+-- Explicit least-privilege table grants (required on newer Supabase projects;
+-- RLS policies above still strictly filter every single row).
+grant usage on schema public to anon, authenticated;
+revoke all on table
+  public.profiles,
+  public.pods,
+  public.pod_members,
+  public.check_ins,
+  public.baton_requests,
+  public.reactions
+from anon, authenticated;
+
+grant select, update on table public.profiles to authenticated;
+grant select on table public.pods to authenticated;
+grant select, delete on table public.pod_members to authenticated;
+grant select, insert, update, delete on table public.check_ins to authenticated;
+grant select on table public.baton_requests to authenticated;
+grant select, insert, delete on table public.reactions to authenticated;
+
 -- Explicit execute grants for authenticated & preview anon lookup only
 revoke all on all functions in schema public from public;
 grant execute on function public.get_invite_preview(text) to anon, authenticated;
