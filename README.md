@@ -55,6 +55,8 @@ npm run preview
 3. Add these **Environment Variables** in Vercel (**Settings → Environment Variables**) for Production & Preview:
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
+   - `GEMINI_API_KEY` *(server-only — NO `VITE_` prefix!)*
+   - `GEMINI_MODEL` *(server-only — e.g. `gemini-flash-latest`)*
 4. Deploy. `vercel.json` is already configured so SPA routes and invite links (`https://your-app.vercel.app/?pod=IRON-XXXX`) load cleanly and carry the invite code right through sign-up.
 5. In Supabase (**Authentication → URL Configuration**), set **Site URL** to your Vercel URL (e.g. `https://your-app.vercel.app`).
 
@@ -62,6 +64,17 @@ npm run preview
 
 ## What Is Built (vs. Limitations)
 
+- **My Progress tab (`src/components/ProgressView.jsx`):** Shows sessions, sets ticked, and Week 1 vs current week comparison computed strictly from real check-in rows (zero weights, zero calories, zero fake numbers).
+- **"Machine busy?" swap:** Every exercise has both an equipment-free **Easier option** and a different-equipment **Machine busy?** swap. The exact move performed (`standard`, `easier`, or `busy-swap`) saves in `check_ins.exercises_done`.
+- **Cheer / nudge (`pod_nudges`):** Preset friendly messages sent to pod mates and delivered in-app via Supabase Realtime. Enforced server-side at **max 1 nudge per friend per day** (`UNIQUE(pod_id, from_user_id, to_user_id, pod_date)` + `send_pod_nudge` RPC).
+- **AI Exercise Coach (`/api/coach`):** Vercel serverless function using the **Gemini API free tier**.
+  - Add **server-only** env vars on Vercel (**never** `VITE_` prefixed!):
+    - `GEMINI_API_KEY` — from Google AI Studio (free tier)
+    - `GEMINI_MODEL` — e.g. `gemini-flash-latest` (check current free Flash IDs at https://ai.google.dev/gemini-api/docs/models)
+  - Requires a verified signed-in Supabase user token (`Authorization: Bearer ...` checked against `/auth/v1/user`). Zero `service_role` key needed.
+  - Enforces **10 questions/day per user** atomically in Postgres (`coach_usage` + `consume_coach_quota()` RPC).
+  - Sends **only** `question` + `exerciseName` to Gemini (never names, emails, or snaps).
+  - No medical/diet advice; pain/injury queries immediately tell the user to stop and ask a trainer or doctor. Answers are clearly labelled **`AI-generated`**.
 - **Auth:** Email + password sign-up, sign-in, sign-out, persistent session, and **change password while signed in**.
   - *Limitation:* Password reset by email is intentionally disabled for the 100% free setup (no custom SMTP).
 - **Profiles:** Display name, **initials badge** (avatar uploads skipped), onboarding answers, and personal rule-based 7-day gym plan (`src/data/plans.js` — never called "AI-generated").

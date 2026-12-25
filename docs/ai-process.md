@@ -64,3 +64,13 @@ After committing the gym-pivot changes on `main` (`f7e8818`), we branched `real-
 - **Snap compression:** client-side canvas JPEG compression targeting `<= 200 KB` before private bucket upload (`pod-snaps`, 1-hour signed URLs, Day-2 blurred snaps withhold signed URLs until check-in).
 - **Server-enforced Pass the Baton:** request → accept/decline → bonus set completion (`token` spent only on accept; ring moves only on `complete_baton_bonus_set`; 2-token weekly cap + no same friend twice in a row enforced via Postgres RPCs).
 - **Honesty:** Live 3-account Supabase verification (invite, join, check-in, Baton accept/decline, outsider RLS block) has **not** yet been run because Karan will create the free Supabase project and add `.env` locally first.
+
+---
+
+## Round 4 — New Features (`new-features` Branch)
+
+Branched from `real-backend` with the `GRANT` fix committed first (`3d825f6`), then built, tested, and committed **one feature at a time**:
+1. **My Progress screen** (`ad4dd50`): real sessions, sets, and Week 1 vs current week comparison (zero weights/calories).
+2. **"Machine busy?" swap** (`a266e54`): distinct-equipment beginner swap on every exercise, persisting `exercises_done` (`standard` / `easier` / `busy-swap`).
+3. **Cheer / nudge** (`11b266a`): preset friendly messages delivered live via Realtime (`pod_nudges`), server-enforced max 1 per friend per day.
+4. **AI Exercise Coach** (`/api/coach`): Vercel serverless function using Gemini free tier with server-only `GEMINI_API_KEY` & `GEMINI_MODEL` (never `VITE_`), Supabase JWT check, 10/day atomic Postgres quota (`consume_coach_quota`), privacy-minimized payload (`question` + `exerciseName` only), deterministic pain/injury/diet safety redirects, and explicit **`AI-generated`** badge.
