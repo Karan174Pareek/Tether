@@ -7,12 +7,13 @@ import {
   EyeOff,
   Flame,
   HeartHandshake,
+  Megaphone,
   Repeat2,
   Trash2,
   UserPlus,
   X,
 } from 'lucide-react'
-import { MOOD_OPTIONS, REACTION_OPTIONS, RESCUE_REASONS } from '../data/plans'
+import { MOOD_OPTIONS, NUDGE_PRESETS, REACTION_OPTIONS, RESCUE_REASONS } from '../data/plans'
 import { getInitials } from '../utils/invite'
 import { EnergyRing } from './EnergyRing'
 
@@ -24,6 +25,7 @@ export function RealPodHomeView({
   myTodayCheckIn,
   incomingPendingBatons,
   incomingAcceptedBatons,
+  incomingNudgesToday,
   myOutgoingActiveBaton,
   batonRequests,
   reactions,
@@ -37,6 +39,7 @@ export function RealPodHomeView({
   rescueTokens,
   onOpenCheckIn,
   onOpenPassBaton,
+  onOpenNudge,
   onOpenInvite,
   onRespondBaton,
   onCompleteBonusSet,
@@ -176,6 +179,21 @@ export function RealPodHomeView({
         </div>
       )}
 
+      {(incomingNudgesToday || []).map((nudge) => {
+        const preset = NUDGE_PRESETS.find((p) => p.id === nudge.preset) || NUDGE_PRESETS[0]
+        return (
+          <div
+            key={nudge.id}
+            className="rounded-2xl border border-[rgba(163,255,18,0.34)] bg-[rgba(163,255,18,0.10)] px-3.5 py-2.5 flex items-center gap-2.5 text-xs text-[#F4F6F4]"
+          >
+            <span className="text-lg shrink-0">{preset.emoji}</span>
+            <p className="leading-snug">
+              <strong className="text-[#A3FF12]">{nameForUser(nudge.from_user_id)}:</strong> {preset.text}
+            </p>
+          </div>
+        )
+      })}
+
       <div
         role="status"
         className="rounded-2xl border p-3.5 flex items-start gap-2.5"
@@ -247,6 +265,17 @@ export function RealPodHomeView({
             </span>
           </motion.button>
         </div>
+
+        {otherFriends.length > 0 && (
+          <button
+            type="button"
+            onClick={onOpenNudge}
+            className="mt-2 w-full min-h-[40px] rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#0A0D0B] text-[11px] font-bold text-[#F4F6F4] hover:border-[#A3FF12]/40 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <Megaphone className="h-3.5 w-3.5 text-[#A3FF12]" />
+            Cheer / nudge a friend
+          </button>
+        )}
       </section>
 
       <section>

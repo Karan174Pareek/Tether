@@ -89,6 +89,18 @@ create table if not exists public.reactions (
   unique (check_in_id, user_id, emoji)
 );
 
+create table if not exists public.pod_nudges (
+  id uuid primary key default gen_random_uuid(),
+  pod_id uuid not null references public.pods(id) on delete cascade,
+  pod_date date not null,
+  from_user_id uuid not null references auth.users(id) on delete cascade,
+  to_user_id uuid not null references auth.users(id) on delete cascade,
+  preset text not null check (preset in ('got_this', 'waiting', 'proud', 'easy_day')),
+  created_at timestamptz not null default now(),
+  check (from_user_id <> to_user_id),
+  unique (pod_id, from_user_id, to_user_id, pod_date) -- Max 1 nudge per friend per day.
+);
+
 create index if not exists idx_check_ins_pod_date on public.check_ins (pod_id, pod_date);
 create index if not exists idx_baton_pod_week on public.baton_requests (pod_id, from_user_id, week_key);
 create index if not exists idx_baton_to_user on public.baton_requests (to_user_id, status);
@@ -264,6 +276,11 @@ alter table public.pod_members enable row level security;
 alter table public.check_ins enable row level security;
 alter table public.baton_requests enable row level security;
 alter table public.reactions enable row level security;
+alter table public.pod_nudges enable row level security;
+
+drop policy if exists pod_nudges_select_member on public.pod_nudges;
+create policy pod_nudges_select_member on public.pod_nudges
+  for select using (public.is_pod_member(pod_id));
 
 -- profiles
 drop policy if exists profiles_select on public.profiles;
@@ -724,6 +741,46 @@ begin
 end;
 $$;
 
+create or replace function public.send_pod_nudge(
+  p_pod_id uuid,
+  p_to_user_id uuid,
+  p_preset text
+)
+returns public.pod_nudges
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_today date;
+  v_row public.pod_nudges;
+begin
+  if v_uid is null or not public.is_pod_member(p_pod_id) then
+    raise exception 'Not a member of this pod.';
+  end if;
+  if p_to_user_id = v_uid then
+    raise exception 'Pick one of your pod friends to cheer.';
+  end if;
+  if not exists (select 1 from public.pod_members where pod_id = p_pod_id and user_id = p_to_user_id) then
+    raise exception 'Friend is not in your pod.';
+  end if;
+  if p_preset not in ('got_this', 'waiting', 'proud', 'easy_day') then
+    raise exception 'Invalid cheer preset.';
+  end if;
+
+  v_today := public.pod_today(p_pod_id);
+
+  insert into public.pod_nudges (pod_id, pod_date, from_user_id, to_user_id, preset)
+  values (p_pod_id, v_today, v_uid, p_to_user_id, p_preset)
+  returning * into v_row;
+
+  return v_row;
+exception when unique_violation then
+  raise exception 'You already cheered this friend today.';
+end;
+$$;
+
 create or replace function public.accept_week2_challenge(p_pod_id uuid, p_challenge_id text)
 returns public.pods
 language plpgsql
@@ -834,6 +891,12 @@ begin
   ) then
     alter publication supabase_realtime add table public.pods;
   end if;
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'pod_nudges'
+  ) then
+    alter publication supabase_realtime add table public.pod_nudges;
+  end if;
 end $$;
 
 -- Explicit least-privilege table grants (required on newer Supabase projects;
@@ -854,9 +917,11 @@ grant select, delete on table public.pod_members to authenticated;
 grant select, insert, update, delete on table public.check_ins to authenticated;
 grant select on table public.baton_requests to authenticated;
 grant select, insert, delete on table public.reactions to authenticated;
+grant select on table public.pod_nudges to authenticated;
 
 -- Explicit execute grants for authenticated & preview anon lookup only
 revoke all on all functions in schema public from public;
+grant execute on function public.send_pod_nudge(uuid, uuid, text) to authenticated;
 grant execute on function public.get_invite_preview(text) to anon, authenticated;
 grant execute on function public.is_pod_member(uuid) to authenticated;
 grant execute on function public.shares_pod_with(uuid) to authenticated;

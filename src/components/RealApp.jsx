@@ -10,6 +10,7 @@ import { RealPodHomeView } from './RealPodHomeView'
 import { ProgressView } from './ProgressView'
 import { computeMyProgress } from '../utils/progressStats'
 import { RealPassBatonSheet } from './RealPassBatonSheet'
+import { CheerNudgeSheet } from './CheerNudgeSheet'
 import { RealInviteSheet } from './RealInviteSheet'
 import { ProfileSheet } from './ProfileSheet'
 import { MercyView } from './MercyView'
@@ -24,6 +25,7 @@ export function RealApp({ user, onSignOut, onChangePassword }) {
   const [editingPlan, setEditingPlan] = useState(false)
   const [checkInOpen, setCheckInOpen] = useState(false)
   const [batonOpen, setBatonOpen] = useState(false)
+  const [nudgeOpen, setNudgeOpen] = useState(false)
   const [inviteOpen, setInviteOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const [selectedChallengeId, setSelectedChallengeId] = useState('new-machine')
@@ -170,6 +172,7 @@ export function RealApp({ user, onSignOut, onChangePassword }) {
                 myTodayCheckIn={data.myTodayCheckIn}
                 incomingPendingBatons={data.incomingPendingBatons}
                 incomingAcceptedBatons={data.incomingAcceptedBatons}
+                incomingNudgesToday={data.incomingNudgesToday}
                 myOutgoingActiveBaton={data.myOutgoingActiveBaton}
                 batonRequests={data.batonRequests}
                 reactions={data.reactions}
@@ -183,6 +186,7 @@ export function RealApp({ user, onSignOut, onChangePassword }) {
                 rescueTokens={data.rescueTokens}
                 onOpenCheckIn={() => setCheckInOpen(true)}
                 onOpenPassBaton={() => setBatonOpen(true)}
+                onOpenNudge={() => setNudgeOpen(true)}
                 onOpenInvite={() => setInviteOpen(true)}
                 onRespondBaton={(id, accept) =>
                   data.respondBatonRequest(id, accept).catch((err) => data.showToast(err?.message || 'Action failed.', 'coral'))
@@ -289,6 +293,13 @@ export function RealApp({ user, onSignOut, onChangePassword }) {
             pod={data.pod}
             members={data.members}
             onToast={data.showToast}
+          />
+          <CheerNudgeSheet
+            open={nudgeOpen}
+            onClose={() => setNudgeOpen(false)}
+            friends={otherFriends}
+            nudgedFriendIdsToday={data.nudgedFriendIdsToday}
+            onSend={data.sendNudge}
           />
         </>
       )}

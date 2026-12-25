@@ -548,6 +548,13 @@ export const REACTION_OPTIONS = [
   { id: 'flex', emoji: '💪', label: 'Clutch' },
 ]
 
+export const NUDGE_PRESETS = [
+  { id: 'got_this', emoji: '💪', text: 'You got this — even 5 min counts.' },
+  { id: 'waiting', emoji: '🟢', text: 'Ring is waiting on you, zero rush.' },
+  { id: 'proud', emoji: '🙌', text: 'Proud of you for showing up today.' },
+  { id: 'easy_day', emoji: '🫶', text: 'Take the Easier Option if tired today.' },
+]
+
 export const WEEK_TWO_CHALLENGES = [
   {
     id: 'new-machine',

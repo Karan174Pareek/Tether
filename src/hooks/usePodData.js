@@ -40,6 +40,7 @@ export function usePodData(user) {
   const [checkIns, setCheckIns] = useState([])
   const [batonRequests, setBatonRequests] = useState([])
   const [reactions, setReactions] = useState([])
+  const [nudges, setNudges] = useState([])
   const [signedSnaps, setSignedSnaps] = useState({})
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -136,7 +137,7 @@ export function usePodData(user) {
       }
 
       const podId = myMembership.pod_id
-      const [podRes, memRes, ciRes, brRes, rxRes] = await Promise.all([
+      const [podRes, memRes, ciRes, brRes, rxRes, ndRes] = await Promise.all([
         supabase.from('pods').select('*').eq('id', podId).single(),
         supabase
           .from('pod_members')
@@ -146,6 +147,7 @@ export function usePodData(user) {
         supabase.from('check_ins').select('*').eq('pod_id', podId).order('completed_at', { ascending: false }),
         supabase.from('baton_requests').select('*').eq('pod_id', podId).order('created_at', { ascending: false }),
         supabase.from('reactions').select('*').eq('pod_id', podId),
+        supabase.from('pod_nudges').select('*').eq('pod_id', podId).order('created_at', { ascending: false }),
       ])
 
       if (podRes.error) throw podRes.error
@@ -159,6 +161,7 @@ export function usePodData(user) {
       setCheckIns(ciRes.data || [])
       setBatonRequests(brRes.data || [])
       setReactions(rxRes.data || [])
+      setNudges(ndRes.error ? [] : ndRes.data || [])
     } catch (err) {
       setError(err?.message || 'Failed to load pod data.')
     } finally {
@@ -199,6 +202,11 @@ export function usePodData(user) {
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'pods', filter: `id=eq.${pod.id}` },
+        () => fetchAll()
+      )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'pod_nudges', filter: `pod_id=eq.${pod.id}` },
         () => fetchAll()
       )
       .subscribe()
@@ -320,6 +328,19 @@ export function usePodData(user) {
           (r.status === 'pending' || r.status === 'accepted')
       ) || null,
     [batonRequests, user?.id, todayIso]
+  )
+
+  const todayNudges = useMemo(
+    () => nudges.filter((n) => n.pod_date === todayIso),
+    [nudges, todayIso]
+  )
+  const incomingNudgesToday = useMemo(
+    () => todayNudges.filter((n) => n.to_user_id === user?.id),
+    [todayNudges, user?.id]
+  )
+  const nudgedFriendIdsToday = useMemo(
+    () => new Set(todayNudges.filter((n) => n.from_user_id === user?.id).map((n) => n.to_user_id)),
+    [todayNudges, user?.id]
   )
 
   const mySnaps = useMemo(
@@ -524,6 +545,18 @@ export function usePodData(user) {
     await fetchAll()
   }
 
+  const sendNudge = async ({ toUserId, presetId }) => {
+    if (!pod) throw new Error('Join or create a pod first.')
+    const { error: err } = await supabase.rpc('send_pod_nudge', {
+      p_pod_id: pod.id,
+      p_to_user_id: toUserId,
+      p_preset: presetId,
+    })
+    if (err) throw err
+    showToast('Cheer sent live to your pod mate!')
+    await fetchAll()
+  }
+
   const acceptWeek2Challenge = async (challengeId) => {
     if (!pod) return
     const { error: err } = await supabase.rpc('accept_week2_challenge', {
@@ -585,6 +618,9 @@ export function usePodData(user) {
     respondBatonRequest,
     completeBonusSet,
     toggleReaction,
+    sendNudge,
+    incomingNudgesToday,
+    nudgedFriendIdsToday,
     deleteSnap,
     acceptWeek2Challenge,
     deleteAccount,
