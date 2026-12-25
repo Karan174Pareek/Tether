@@ -11,6 +11,7 @@ import { ProgressView } from './ProgressView'
 import { computeMyProgress } from '../utils/progressStats'
 import { RealPassBatonSheet } from './RealPassBatonSheet'
 import { CheerNudgeSheet } from './CheerNudgeSheet'
+import { AiCoachSheet } from './AiCoachSheet'
 import { RealInviteSheet } from './RealInviteSheet'
 import { ProfileSheet } from './ProfileSheet'
 import { MercyView } from './MercyView'
@@ -26,6 +27,8 @@ export function RealApp({ user, onSignOut, onChangePassword }) {
   const [checkInOpen, setCheckInOpen] = useState(false)
   const [batonOpen, setBatonOpen] = useState(false)
   const [nudgeOpen, setNudgeOpen] = useState(false)
+  const [coachOpen, setCoachOpen] = useState(false)
+  const [coachExercise, setCoachExercise] = useState('')
   const [inviteOpen, setInviteOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const [selectedChallengeId, setSelectedChallengeId] = useState('new-machine')
@@ -187,6 +190,10 @@ export function RealApp({ user, onSignOut, onChangePassword }) {
                 onOpenCheckIn={() => setCheckInOpen(true)}
                 onOpenPassBaton={() => setBatonOpen(true)}
                 onOpenNudge={() => setNudgeOpen(true)}
+                onOpenCoach={(exName = '') => {
+                  setCoachExercise(exName)
+                  setCoachOpen(true)
+                }}
                 onOpenInvite={() => setInviteOpen(true)}
                 onRespondBaton={(id, accept) =>
                   data.respondBatonRequest(id, accept).catch((err) => data.showToast(err?.message || 'Action failed.', 'coral'))
@@ -277,6 +284,10 @@ export function RealApp({ user, onSignOut, onChangePassword }) {
             onClose={() => setCheckInOpen(false)}
             dayPlan={data.currentDayPlan}
             onSubmit={handleWorkoutSubmit}
+            onAskCoach={(exName) => {
+              setCoachExercise(exName)
+              setCoachOpen(true)
+            }}
           />
           <RealPassBatonSheet
             open={batonOpen}
@@ -300,6 +311,11 @@ export function RealApp({ user, onSignOut, onChangePassword }) {
             friends={otherFriends}
             nudgedFriendIdsToday={data.nudgedFriendIdsToday}
             onSend={data.sendNudge}
+          />
+          <AiCoachSheet
+            open={coachOpen}
+            onClose={() => setCoachOpen(false)}
+            initialExerciseName={coachExercise}
           />
         </>
       )}

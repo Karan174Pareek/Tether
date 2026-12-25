@@ -16,7 +16,15 @@ import {
 import { MOOD_OPTIONS } from '../data/plans'
 import { BottomSheet } from './BottomSheet'
 
-export function CheckInSheet({ open, onClose, dayPlan, onSubmit, demoTickAllSignal = 0, realMode = false }) {
+export function CheckInSheet({
+  open,
+  onClose,
+  dayPlan,
+  onSubmit,
+  demoTickAllSignal = 0,
+  realMode = false,
+  onAskCoach,
+}) {
   const exercises = dayPlan.exercises || []
   const [phase, setPhase] = useState('workout') // 'workout' | 'finish'
   const [expandedId, setExpandedId] = useState(exercises[0]?.id || null)
@@ -400,6 +408,15 @@ export function CheckInSheet({ open, onClose, dayPlan, onSubmit, demoTickAllSign
                                 >
                                   {usingEasier ? 'Standard' : 'Easier option'}
                                 </button>
+                                {onAskCoach && (
+                                  <button
+                                    type="button"
+                                    onClick={() => onAskCoach(activeTitle)}
+                                    className="rounded-full px-2.5 py-1 text-[10px] font-bold border border-[rgba(163,255,18,0.3)] bg-[rgba(163,255,18,0.08)] text-[#A3FF12] cursor-pointer"
+                                  >
+                                    Ask AI
+                                  </button>
+                                )}
                               </div>
                             </div>
 

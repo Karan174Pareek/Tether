@@ -101,6 +101,14 @@ create table if not exists public.pod_nudges (
   unique (pod_id, from_user_id, to_user_id, pod_date) -- Max 1 nudge per friend per day.
 );
 
+create table if not exists public.coach_usage (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  usage_date date not null default current_date,
+  question_count int not null default 0 check (question_count >= 0),
+  updated_at timestamptz not null default now(),
+  primary key (user_id, usage_date)
+);
+
 create index if not exists idx_check_ins_pod_date on public.check_ins (pod_id, pod_date);
 create index if not exists idx_baton_pod_week on public.baton_requests (pod_id, from_user_id, week_key);
 create index if not exists idx_baton_to_user on public.baton_requests (to_user_id, status);
@@ -277,6 +285,11 @@ alter table public.check_ins enable row level security;
 alter table public.baton_requests enable row level security;
 alter table public.reactions enable row level security;
 alter table public.pod_nudges enable row level security;
+alter table public.coach_usage enable row level security;
+
+drop policy if exists coach_usage_select_own on public.coach_usage;
+create policy coach_usage_select_own on public.coach_usage
+  for select using (user_id = auth.uid());
 
 drop policy if exists pod_nudges_select_member on public.pod_nudges;
 create policy pod_nudges_select_member on public.pod_nudges
@@ -781,6 +794,51 @@ exception when unique_violation then
 end;
 $$;
 
+create or replace function public.consume_coach_quota()
+returns table (
+  allowed boolean,
+  used int,
+  remaining int,
+  daily_limit int
+)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_today date := current_date;
+  v_count int;
+  v_limit int := 10;
+begin
+  if v_uid is null then
+    raise exception 'Please sign in first.';
+  end if;
+
+  insert into public.coach_usage (user_id, usage_date, question_count)
+  values (v_uid, v_today, 0)
+  on conflict (user_id, usage_date) do nothing;
+
+  update public.coach_usage
+  set question_count = question_count + 1,
+      updated_at = now()
+  where user_id = v_uid
+    and usage_date = v_today
+    and question_count < v_limit
+  returning question_count into v_count;
+
+  if v_count is null then
+    select question_count into v_count
+    from public.coach_usage
+    where user_id = v_uid and usage_date = v_today;
+    return query select false, coalesce(v_count, v_limit), 0, v_limit;
+    return;
+  end if;
+
+  return query select true, v_count, greatest(0, v_limit - v_count), v_limit;
+end;
+$$;
+
 create or replace function public.accept_week2_challenge(p_pod_id uuid, p_challenge_id text)
 returns public.pods
 language plpgsql
@@ -918,10 +976,12 @@ grant select, insert, update, delete on table public.check_ins to authenticated;
 grant select on table public.baton_requests to authenticated;
 grant select, insert, delete on table public.reactions to authenticated;
 grant select on table public.pod_nudges to authenticated;
+grant select on table public.coach_usage to authenticated;
 
 -- Explicit execute grants for authenticated & preview anon lookup only
 revoke all on all functions in schema public from public;
 grant execute on function public.send_pod_nudge(uuid, uuid, text) to authenticated;
+grant execute on function public.consume_coach_quota() to authenticated;
 grant execute on function public.get_invite_preview(text) to anon, authenticated;
 grant execute on function public.is_pod_member(uuid) to authenticated;
 grant execute on function public.shares_pod_with(uuid) to authenticated;

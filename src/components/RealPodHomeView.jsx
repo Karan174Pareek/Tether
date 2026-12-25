@@ -9,6 +9,7 @@ import {
   HeartHandshake,
   Megaphone,
   Repeat2,
+  Sparkles,
   Trash2,
   UserPlus,
   X,
@@ -40,6 +41,7 @@ export function RealPodHomeView({
   onOpenCheckIn,
   onOpenPassBaton,
   onOpenNudge,
+  onOpenCoach,
   onOpenInvite,
   onRespondBaton,
   onCompleteBonusSet,
@@ -266,16 +268,26 @@ export function RealPodHomeView({
           </motion.button>
         </div>
 
-        {otherFriends.length > 0 && (
+        <div className={otherFriends.length > 0 ? 'mt-2 grid grid-cols-2 gap-2' : 'mt-2'}>
+          {otherFriends.length > 0 && (
+            <button
+              type="button"
+              onClick={onOpenNudge}
+              className="w-full min-h-[40px] rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#0A0D0B] text-[11px] font-bold text-[#F4F6F4] hover:border-[#A3FF12]/40 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <Megaphone className="h-3.5 w-3.5 text-[#A3FF12]" />
+              Cheer / nudge
+            </button>
+          )}
           <button
             type="button"
-            onClick={onOpenNudge}
-            className="mt-2 w-full min-h-[40px] rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#0A0D0B] text-[11px] font-bold text-[#F4F6F4] hover:border-[#A3FF12]/40 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            onClick={() => onOpenCoach('')}
+            className="w-full min-h-[40px] rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#0A0D0B] text-[11px] font-bold text-[#F4F6F4] hover:border-[#A3FF12]/40 inline-flex items-center justify-center gap-1.5 cursor-pointer"
           >
-            <Megaphone className="h-3.5 w-3.5 text-[#A3FF12]" />
-            Cheer / nudge a friend
+            <Sparkles className="h-3.5 w-3.5 text-[#A3FF12]" />
+            Ask AI Coach
           </button>
-        )}
+        </div>
       </section>
 
       <section>
