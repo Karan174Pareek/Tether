@@ -408,7 +408,7 @@ export function usePodData(user) {
     return data
   }
 
-  const submitWorkout = async ({ mood, setsDone, setsTotal, easierUsed, snapFile }) => {
+  const submitWorkout = async ({ mood, setsDone, setsTotal, easierUsed, exercisesDone, snapFile }) => {
     if (!pod) throw new Error('Join or create a pod first.')
     let snapPath = null
     if (snapFile) {
@@ -431,6 +431,7 @@ export function usePodData(user) {
       p_sets_total: setsTotal,
       p_easier_swaps: easierUsed,
       p_snap_path: snapPath,
+      p_exercises_done: exercisesDone || [],
     })
     if (rpcErr) {
       if (snapPath) await supabase.storage.from('pod-snaps').remove([snapPath])

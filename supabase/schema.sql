@@ -55,6 +55,7 @@ create table if not exists public.check_ins (
   sets_done int not null default 0 check (sets_done >= 0),
   sets_total int not null default 0 check (sets_total >= 0),
   easier_swaps int not null default 0 check (easier_swaps >= 0),
+  exercises_done jsonb not null default '[]'::jsonb,
   mercy_option_id text,
   mercy_label text,
   snap_path text, -- Private storage path inside pod-snaps/{pod_id}/{user_id}/{file}.jpg
@@ -450,7 +451,8 @@ create or replace function public.log_check_in(
   p_easier_swaps int default 0,
   p_mercy_option_id text default null,
   p_mercy_label text default null,
-  p_snap_path text default null
+  p_snap_path text default null,
+  p_exercises_done jsonb default '[]'::jsonb
 )
 returns public.check_ins
 language plpgsql
@@ -476,12 +478,13 @@ begin
 
   insert into public.check_ins (
     pod_id, user_id, pod_date, kind, plan_day, mood,
-    sets_done, sets_total, easier_swaps, mercy_option_id, mercy_label, snap_path, completed_at
+    sets_done, sets_total, easier_swaps, mercy_option_id, mercy_label, snap_path, exercises_done, completed_at
   )
   values (
     p_pod_id, v_uid, v_today, p_kind, greatest(1, least(7, coalesce(p_plan_day, 1))), p_mood,
     greatest(0, coalesce(p_sets_done, 0)), greatest(0, coalesce(p_sets_total, 0)),
-    greatest(0, coalesce(p_easier_swaps, 0)), p_mercy_option_id, p_mercy_label, p_snap_path, now()
+    greatest(0, coalesce(p_easier_swaps, 0)), p_mercy_option_id, p_mercy_label, p_snap_path,
+    coalesce(p_exercises_done, '[]'::jsonb), now()
   )
   on conflict (pod_id, user_id, pod_date) do update set
     kind = excluded.kind,
@@ -493,6 +496,7 @@ begin
     mercy_option_id = excluded.mercy_option_id,
     mercy_label = excluded.mercy_label,
     snap_path = coalesce(excluded.snap_path, public.check_ins.snap_path),
+    exercises_done = excluded.exercises_done,
     completed_at = now()
   returning * into v_row;
 
@@ -859,7 +863,7 @@ grant execute on function public.shares_pod_with(uuid) to authenticated;
 grant execute on function public.pod_today(uuid) to authenticated;
 grant execute on function public.create_pod(text, text) to authenticated;
 grant execute on function public.join_pod_by_code(text) to authenticated;
-grant execute on function public.log_check_in(uuid, text, int, text, int, int, int, text, text, text) to authenticated;
+grant execute on function public.log_check_in(uuid, text, int, text, int, int, int, text, text, text, jsonb) to authenticated;
 grant execute on function public.clear_my_snap(uuid) to authenticated;
 grant execute on function public.create_baton_request(uuid, uuid, text) to authenticated;
 grant execute on function public.respond_baton_request(uuid, boolean) to authenticated;
